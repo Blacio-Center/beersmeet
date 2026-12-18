@@ -15,7 +15,7 @@ const modalBackdropEl = document.getElementById("modal-backdrop");
 
 async function iniciar() {
   try {
-    const res = await fetch(DATA_URL);
+    const res = await fetch(`cervezas.json?v=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error("No se pudo cargar cervezas.json");
     todasLasCervezas = await res.json();
 

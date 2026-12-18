@@ -1117,14 +1117,14 @@
     "codigo_escaner": [
       "8052211630073"
     ],
-    "foto_portada": "img/cervezas/welfbrau-premium-pils.png",
+    "foto_portada": "img/cervezas/welfbrau-premium-pils.webp",
     "nombre": "WelfBräu Premium Pils",
     "alc": "4.9%",
     "ibu": 25,
     "ebc": 6,
     "estilo": "German Pilsner",
     "maltas_lupulos": "Malta de cebada Pilsen y lúpulos nobles alemanes",
-    "anio": null,
+    "anio": 2021,
     "ciudad_pais": "Alemania 🇩🇪",
     "fabricante": "WelfBräu",
     "beer_glass": "PILSNER",

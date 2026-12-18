@@ -1,6 +1,8 @@
 [
   {
-    "codigo_escaner": ["4054500141356"],
+    "codigo_escaner": [
+      "4054500141356"
+    ],
     "foto_portada": "img/cervezas/hop-rider-wheat-pale-ale.png",
     "nombre": "Hop Rider Wheat Pale Ale",
     "alc": "5.6%",
@@ -19,7 +21,12 @@
       "nariz": "Aromas cítricos (limón/pomelo) y frutales sobre una base de pan y levadura.",
       "boca": "Entrada suave de malta, cuerpo ligero y un amargor refrescante con toque especiado."
     },
-    "maridaje": ["Aves", "Pescados", "Pastas", "Arroces"],
+    "maridaje": [
+      "Aves",
+      "Pescados",
+      "Pastas",
+      "Arroces"
+    ],
     "historia_origen": [
       "Una de las cervecerías más antiguas de Alemania, fundada en 1679.",
       "Este estilo en particular es una fusión cultural que combina la tradición alemana de las cervezas de trigo (Weizen) con la influencia americana de las Pale Ales muy cargadas de lúpulo.",
@@ -28,7 +35,9 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": ["8714800047494"],
+    "codigo_escaner": [
+      "8714800047494"
+    ],
     "foto_portada": "img/cervezas/8-6-original-intense-blond.png",
     "nombre": "8.6 Original Intense Blond",
     "alc": "8.6%",
@@ -47,7 +56,12 @@
       "nariz": "Aromas a malta dulce, notas de cereales, fruta y un toque ligero de anís.",
       "boca": "Cuerpo robusto, sabor a malta con matices frutales y un final cálido con regusto a regaliz."
     },
-    "maridaje": ["Carnes", "Aves", "Embutidos", "Picante"],
+    "maridaje": [
+      "Carnes",
+      "Aves",
+      "Embutidos",
+      "Picante"
+    ],
     "historia_origen": [
       "Nace en Lieshout, Holanda, en la cervecera Royal Swinkels (antes conocida como Bavaria), una empresa familiar con más de 300 años de tradición.",
       "Su nombre es un doble homenaje al año de su creación y a su graduación alcohólica.",
@@ -56,12 +70,14 @@
       "Se adoptó el lobo como símbolo para representar la independencia y la fuerza, alejándose de la imagen clásica de las cervezas de abadía."
     ],
     "premios_logros": [
-  "Country Winner (2020, 2023, 2024)",
-  "World Beer Cup — Oro (2020, 2022, 2024)"
-]
+      "Country Winner (2020, 2023, 2024)",
+      "World Beer Cup — Oro (2020, 2022, 2024)"
+    ]
   },
   {
-    "codigo_escaner": ["8437019693497"],
+    "codigo_escaner": [
+      "8437019693497"
+    ],
     "foto_portada": "img/cervezas/madri-excepcional.png",
     "nombre": "Madrí Excepcional",
     "alc": "4.6%",
@@ -80,19 +96,25 @@
       "nariz": "Aroma limpio a cereal y pan con un toque herbal.",
       "boca": "Entrada suave (malta), cuerpo sedoso y final amargo muy ligero."
     },
-    "maridaje": ["Mariscos", "Quesos", "Embutidos"],
+    "maridaje": [
+      "Mariscos",
+      "Quesos",
+      "Embutidos"
+    ],
     "historia_origen": [
       "Nació en octubre de 2020 como una colaboración estratégica entre la cervecera toledana La Sagra y la multinacional Molson Coors.",
       "Se diseñó para capturar el \"estilo de vida\" de Madrid (el \"Chulapo\"), pero con un enfoque comercial moderno.",
       "Aunque su identidad es 100% madrileña, se lanzó primero en el Reino Unido e Irlanda."
     ],
     "premios_logros": [
-  "Country Winner (2023)",
-  "World Beer Awards — Oro (2023)"
-]
+      "Country Winner (2023)",
+      "World Beer Awards — Oro (2023)"
+    ]
   },
   {
-    "codigo_escaner": ["8410700005359"],
+    "codigo_escaner": [
+      "8410700005359"
+    ],
     "foto_portada": "img/cervezas/moritz-7.png",
     "nombre": "Moritz 7",
     "alc": "5.5%",
@@ -111,7 +133,12 @@
       "nariz": "Aroma a malta tostada y cereales, con ligeros matices dulces y florales.",
       "boca": "Entrada con cuerpo, equilibrio entre el dulzor de la malta y un amargor moderado. Final persistente y refrescante."
     },
-    "maridaje": ["Aves", "Mariscos", "Quesos", "Picante"],
+    "maridaje": [
+      "Aves",
+      "Mariscos",
+      "Quesos",
+      "Picante"
+    ],
     "historia_origen": [
       "La marca fue fundada en 1856 por Louis Moritz. Tras cerrar en 1978, la familia la relanzó con éxito en 2004.",
       "El nombre proviene del Tanque 7 de su fábrica en Barcelona, donde el maestro cervecero logró la receta definitiva.",
@@ -119,13 +146,15 @@
       "Protagonizó la cata de cerveza más grande del mundo en 2022 con 1.243 personas, obteniendo el Récord Guinness."
     ],
     "premios_logros": [
-  "World Beer Awards — Oro (2022)",
-  "World Beer Challenge — Oro (2019, 2021, 2023, 2024)",
-  "World Best Can (2021)"
-]
+      "World Beer Awards — Oro (2022)",
+      "World Beer Challenge — Oro (2019, 2021, 2023, 2024)",
+      "World Best Can (2021)"
+    ]
   },
   {
-    "codigo_escaner": ["4054500123321"],
+    "codigo_escaner": [
+      "4054500123321"
+    ],
     "foto_portada": "img/cervezas/troll-brew-fantastic-ipa.png",
     "nombre": "Troll Brew Fantastic IPA",
     "alc": "7.8%",
@@ -144,7 +173,12 @@
       "nariz": "Aromas a fruta tropical (piña, melón), cítricos (naranja) y un fondo de caramelo.",
       "boca": "Inicio dulce que remata en un amargor seco, intenso y prolongado; cuerpo denso y algo sedoso donde se percibe la calidez del alcohol."
     },
-    "maridaje": ["Carnes", "Quesos", "Postres", "Picante"],
+    "maridaje": [
+      "Carnes",
+      "Quesos",
+      "Postres",
+      "Picante"
+    ],
     "historia_origen": [
       "Nació como la apuesta moderna de la histórica cervecería Eichbaum.",
       "Se elabora bajo la Ley de Pureza Alemana, combinando tradición técnica con lúpulos modernos y aromáticos.",
@@ -172,7 +206,12 @@
       "nariz": "Muy aromática; destacan notas cítricas y frutales (pomelo, frutas tropicales) sobre un fondo de cereal.",
       "boca": "Cuerpo medio y fresca. Equilibra el dulzor de la malta con un amargor suave y seco (30 IBU) que invita a seguir bebiendo."
     },
-    "maridaje": ["Aves", "Mariscos", "Quesos", "Picante"],
+    "maridaje": [
+      "Aves",
+      "Mariscos",
+      "Quesos",
+      "Picante"
+    ],
     "historia_origen": [
       "La marca Sackman comenzó siendo conocida por sus whiskys artesanos de malta. Su fundador, apasionado por el mundo craft, decidió instalar una microcervecería propia (una brew house de 250 litros) dentro de su destilería urbana.",
       "Su objetivo era crear cervezas que mantuvieran la calidad de sus maltas pero con el frescor de los lúpulos modernos.",
@@ -181,7 +220,9 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": ["8437011685155"],
+    "codigo_escaner": [
+      "8437011685155"
+    ],
     "foto_portada": "img/cervezas/la-sagra-calabaza-y-canela.png",
     "nombre": "La Sagra Calabaza y Canela",
     "alc": "6.5%",
@@ -200,19 +241,26 @@
       "nariz": "Muy aromática. Destacan claramente la canela y el clavo, con un fondo dulce que recuerda al pastel de calabaza.",
       "boca": "Es densa y con cuerpo. El sabor es equilibrado entre el dulzor de la calabaza y el toque especiado de la canela."
     },
-    "maridaje": ["Carnes", "Ensaladas", "Frutas", "Postres"],
+    "maridaje": [
+      "Carnes",
+      "Ensaladas",
+      "Frutas",
+      "Postres"
+    ],
     "historia_origen": [
       "Basada en las Pumpkin Ales coloniales americanas del siglo XVII.",
       "Elaborada con calabaza real, canela y clavo.",
       "Empezó como una edición limitada para El Corte Inglés y hoy es la cerveza de otoño más famosa de España."
     ],
     "premios_logros": [
-  "World Beer Challenge — Plata (2022)",
-  "Concours International de Lyon — Oro (2022)"
-]
+      "World Beer Challenge — Plata (2022)",
+      "Concours International de Lyon — Oro (2022)"
+    ]
   },
   {
-    "codigo_escaner": ["8437023588512"],
+    "codigo_escaner": [
+      "8437023588512"
+    ],
     "foto_portada": "img/cervezas/oliba-green-beer-sublime.png",
     "nombre": "Oliba Green Beer Sublime",
     "alc": "6.7%",
@@ -231,19 +279,25 @@
       "nariz": "Predominan las notas herbáceas, toques sutiles de maltas claras y un ligero aroma floral proveniente de los lúpulos nobles tipo Saaz.",
       "boca": "Entrada suave y untuosa (sensación de aceite ligero), sabor a aceituna verde con un trasfondo de cereal dulce."
     },
-    "maridaje": ["Pescados", "Quesos", "Embutidos"],
+    "maridaje": [
+      "Pescados",
+      "Quesos",
+      "Embutidos"
+    ],
     "historia_origen": [
       "Fue creada por Iván Caelles Colomés, un ingeniero agrónomo y productor de aceite de oliva, con el objetivo de unir sus dos pasiones: el AOVE (Aceite de Oliva Virgen Extra) y la cerveza artesana.",
       "Tras años de pruebas, logró una fórmula que extrae el color y aroma de 7 variedades de aceitunas autóctonas del Valle de Barcedana, sin usar colorantes artificiales.",
       "Es una cerveza sin gluten (apta para celíacos) y no está filtrada ni pasteurizada."
     ],
     "premios_logros": [
-  "International Taste Awards de Dubái — Plata (2022)",
-  "SIAL Innovation Award — Premio a la Innovación (2022)"
-]
+      "International Taste Awards de Dubái — Plata (2022)",
+      "SIAL Innovation Award — Premio a la Innovación (2022)"
+    ]
   },
   {
-    "codigo_escaner": ["4054500141349"],
+    "codigo_escaner": [
+      "4054500141349"
+    ],
     "foto_portada": "img/cervezas/hop-rider-beastly-red.png",
     "nombre": "Hop Rider Beastly Red",
     "alc": "6.0%",
@@ -262,7 +316,11 @@
       "nariz": "Aromas marcadamente maltosos, con notas a caramelo, pan horneado y ligeros toques frutales (bayas o naranja).",
       "boca": "Entrada dulce y equilibrada. Domina el sabor a malta tostada y caramelo, con una textura algo untuosa y un final ligeramente seco y amargo que limpia el paladar."
     },
-    "maridaje": ["Carnes", "Quesos", "Picante"],
+    "maridaje": [
+      "Carnes",
+      "Quesos",
+      "Picante"
+    ],
     "historia_origen": [
       "Una de las cervecerías más antiguas de Alemania, fundada en 1679. Realizaron más de 200 cocciones de prueba antes de lanzar las versiones finales al mercado internacional.",
       "Se diseñó específicamente para destacar la malta tostada (de ahí su color rojo y el nombre de su personaje).",
@@ -271,7 +329,9 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": ["5410263928167"],
+    "codigo_escaner": [
+      "5410263928167"
+    ],
     "foto_portada": "img/cervezas/lagunitas-ipa.png",
     "nombre": "Lagunitas IPA",
     "alc": "6.2%",
@@ -290,7 +350,11 @@
       "nariz": "Aroma intenso a cítricos, pino y caramelo.",
       "boca": "Sabor resinoso y frutal con final amargo seco."
     },
-    "maridaje": ["Mariscos", "Embutidos", "Picante"],
+    "maridaje": [
+      "Mariscos",
+      "Embutidos",
+      "Picante"
+    ],
     "historia_origen": [
       "Nació de la mano de Tony Magee, un músico que empezó haciendo cerveza en su cocina. Tras incendiarla cocinando un pavo, montó la cervecera en un cobertizo en el pueblo de Lagunitas.",
       "En 1995 lanzó su IPA como edición especial para celebrar su lote número 100. Fue tan revolucionaria por su carga de lúpulo que se convirtió en el referente del estilo West Coast IPA.",
@@ -300,7 +364,9 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": ["8437013668170"],
+    "codigo_escaner": [
+      "8437013668170"
+    ],
     "foto_portada": "img/cervezas/la-bella-lola.png",
     "nombre": "La Bella Lola",
     "alc": "4.0%",
@@ -319,7 +385,12 @@
       "nariz": "Aromas cítricos (limón/lima), notas florales y un toque a cereal.",
       "boca": "Suave, muy refrescante, con amargor mínimo y final limpio."
     },
-    "maridaje": ["Aves", "Pescados", "Pastas", "Arroces"],
+    "maridaje": [
+      "Aves",
+      "Pescados",
+      "Pastas",
+      "Arroces"
+    ],
     "historia_origen": [
       "Creada para ser una artesana mediterránea, suave y fácil de beber (\"democrática\").",
       "El nombre rinde homenaje a la habanera \"La Bella Lola\", una canción popular muy vinculada a los pueblos costeros de Cataluña y a la tradición marinera.",
@@ -328,7 +399,9 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": ["5600845020918"],
+    "codigo_escaner": [
+      "5600845020918"
+    ],
     "foto_portada": "img/cervezas/nortada-marzen.png",
     "nombre": "Nortada Märzen",
     "alc": "5.8%",
@@ -347,18 +420,24 @@
       "nariz": "Predominio de la malta tostada, con notas a corteza de pan, bizcocho y un toque de caramelo.",
       "boca": "Cuerpo medio y sedoso. Sabor a grano y toffee con un amargor muy suave y final seco."
     },
-    "maridaje": ["Carnes", "Quesos", "Picante"],
+    "maridaje": [
+      "Carnes",
+      "Quesos",
+      "Picante"
+    ],
     "historia_origen": [
       "Comienza en Oporto en 2016, cuando un grupo de emprendedores fundó la Fábrica de Cervejas Portuense para crear una cultura cervecera diferente en Portugal.",
       "Lanzaron la marca Nortada en 2017, usando un nombre que homenajea al viento típico de la costa portuguesa.",
       "El estilo Märzen nació en Baviera, Alemania: debido a un decreto de 1553 que prohibía fabricar cerveza en verano, se elaboraba una última tanda con más alcohol en marzo (März) y se guardaba en cuevas heladas hasta el otoño, convirtiéndose en la cerveza oficial del Oktoberfest."
     ],
-   "premios_logros": [
-  "World Beer Awards — Bronce (2021)"
-]
+    "premios_logros": [
+      "World Beer Awards — Bronce (2021)"
+    ]
   },
   {
-    "codigo_escaner": ["642860030270"],
+    "codigo_escaner": [
+      "642860030270"
+    ],
     "foto_portada": "img/cervezas/fouders-mosaico-promise.png",
     "nombre": "Founders Mosaic Promise",
     "alc": "5.5%",
@@ -377,7 +456,11 @@
       "nariz": "Aroma intenso a frutas tropicales (mango, melocotón) y notas cítricas (mandarina) con un toque de pino.",
       "boca": "Entrada de malta dulce (bizcocho) que da paso a un amargor seco y limpio. Es ligera, refrescante y muy fácil de beber."
     },
-    "maridaje": ["Carnes", "Quesos", "Picante"],
+    "maridaje": [
+      "Carnes",
+      "Quesos",
+      "Picante"
+    ],
     "historia_origen": [
       "Se lanzó como la cerveza oficial del ArtPrize, un gran festival de arte local.",
       "Diseñada para demostrar que con solo un lúpulo (Mosaic) y una malta (Golden Promise) se logra una cerveza compleja.",
@@ -386,7 +469,9 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": ["7443034740048"],
+    "codigo_escaner": [
+      "7443034740048"
+    ],
     "foto_portada": "img/cervezas/la-caraquena-1942.png",
     "nombre": "La Caraqueña 1942",
     "alc": "4.5%",
@@ -405,7 +490,12 @@
       "nariz": "Aromas suaves a cereal, pan blanco y un toque muy sutil de hierba.",
       "boca": "Entrada refrescante, cuerpo ligero y burbuja chispeante. Predomina el dulce de la malta con un amargor final casi inexistente."
     },
-    "maridaje": ["Carnes", "Pastas", "Arroces", "Picante"],
+    "maridaje": [
+      "Carnes",
+      "Pastas",
+      "Arroces",
+      "Picante"
+    ],
     "historia_origen": [
       "Es una fórmula con alma y esencia venezolana, pero elaborada físicamente en España por el especialista cervecero Font Salem. Usa el logo del león para conectar a los venezolanos en el exterior con sus raíces deportivas; nunca se fabricó en Venezuela.",
       "El nombre rinde homenaje al año en que la antigua Cervecería Caracas fundó el equipo de béisbol (hoy Leones del Caracas en 1942)."
@@ -413,7 +503,9 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": ["8437010858543"],
+    "codigo_escaner": [
+      "8437010858543"
+    ],
     "foto_portada": "img/cervezas/bandolera-rubia-eco.png",
     "nombre": "Bandolera Rubia Eco",
     "alc": "5.0%",
@@ -432,19 +524,26 @@
       "nariz": "Aromas limpios a malta de cebada y ligeros matices afrutados.",
       "boca": "Cuerpo ligero y refrescante. Sabor equilibrado entre el dulzor del cereal y un amargor suave."
     },
-    "maridaje": ["Aves", "Mariscos", "Pastas", "Arroces"],
+    "maridaje": [
+      "Aves",
+      "Mariscos",
+      "Pastas",
+      "Arroces"
+    ],
     "historia_origen": [
       "Creada por la cooperativa Transformando en 2013 como proyecto de empleo rural y sostenible.",
       "Antes se llamaba Verea; cambió a Bandolera para evocar la historia de la Sierra Morena cordobesa.",
       "Su receta incorpora azúcar de caña orgánico y es pionera en combinar artesanía, ingredientes ecológicos y Comercio Justo."
     ],
     "premios_logros": [
-  "Concours International de Lyon — Oro (2024)",
-  "Barcelona Beer Challenge — Plata (2020)"
-]
+      "Concours International de Lyon — Oro (2024)",
+      "Barcelona Beer Challenge — Plata (2020)"
+    ]
   },
   {
-    "codigo_escaner": ["8437026438173"],
+    "codigo_escaner": [
+      "8437026438173"
+    ],
     "foto_portada": "img/cervezas/pionera-by-zarro.png",
     "nombre": "Pionera By Zarro",
     "alc": "4.7%",
@@ -463,7 +562,12 @@
       "nariz": "Muy aromática; destacan hierbas del vermut, cítricos y un toque de cereal.",
       "boca": "Entrada fresca y suave. Sabor equilibrado entre el dulce de la malta y un final seco y especiado muy refrescante."
     },
-    "maridaje": ["Mariscos", "Ensaladas", "Frutas", "Quesos"],
+    "maridaje": [
+      "Mariscos",
+      "Ensaladas",
+      "Frutas",
+      "Quesos"
+    ],
     "historia_origen": [
       "Nace de Carlos Muñecas, quien buscó fusionar en una sola bebida los dos protagonistas del aperitivo madrileño: la primera cerveza tipo Pale Lager artesanal elaborada con vermut.",
       "Utiliza la receta de botánicos original de 1968, adaptada para integrarse con una base de malta y lúpulo.",
@@ -472,7 +576,9 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": ["8437013668149"],
+    "codigo_escaner": [
+      "8437013668149"
+    ],
     "foto_portada": "img/cervezas/cerdos-voladores-pale-ale.png",
     "nombre": "Cerdos Voladores Pale Ale",
     "alc": "6.0%",
@@ -491,18 +597,25 @@
       "nariz": "Aromas florales, cítricos y un toque dulce a cereal.",
       "boca": "Refrescante y equilibrada; sabor a malta con un amargor suave y herbal."
     },
-    "maridaje": ["Aves", "Pescados", "Quesos", "Picante"],
+    "maridaje": [
+      "Aves",
+      "Pescados",
+      "Quesos",
+      "Picante"
+    ],
     "historia_origen": [
       "Inspirada en una leyenda urbana de los años 70 del barrio de Gràcia sobre cerdos que volaban.",
       "El proyecto nació del sueño de crear una cerveza artesanal de alta calidad, sin aditivos y utilizando agua pura del Montseny (Font del Regàs).",
       "Los 3 fundadores adoptaron esta imagen \"gamberra\" y descarada para representar la creatividad y la libertad de la escena cervecera de la ciudad."
     ],
     "premios_logros": [
-  "Barcelona Beer Challenge — Oro (2016)"
-]
+      "Barcelona Beer Challenge — Oro (2016)"
+    ]
   },
   {
-    "codigo_escaner": ["5035766060253"],
+    "codigo_escaner": [
+      "5035766060253"
+    ],
     "foto_portada": "img/cervezas/murphys-irish-stout.png",
     "nombre": "Murphy's Irish Stout",
     "alc": "4.0%",
@@ -521,19 +634,26 @@
       "nariz": "Aromas a malta tostada, café y suaves toques de chocolate y caramelo.",
       "boca": "Textura muy sedosa y ligera. Sabor suave a cacao con amargor equilibrado y un final seco y limpio."
     },
-    "maridaje": ["Carnes", "Mariscos", "Quesos", "Postres"],
+    "maridaje": [
+      "Carnes",
+      "Mariscos",
+      "Quesos",
+      "Postres"
+    ],
     "historia_origen": [
       "James J. Murphy y sus tres hermanos fundaron la Lady's Well Brewery en Cork, Irlanda.",
       "El nombre de la fábrica proviene de un pozo sagrado cercano dedicado a la Virgen María que, según la leyenda, tenía propiedades curativas.",
       "Nació como la gran rival de Guinness, representando el orgullo del sur de Irlanda (Cork) frente a la capital (Dublín)."
     ],
     "premios_logros": [
-  "Monde Selection Gold Award — Oro (2008)",
-  "Brewers and Allied Trades Exhibition — Oro (1895)"
-]
+      "Monde Selection Gold Award — Oro (2008)",
+      "Brewers and Allied Trades Exhibition — Oro (1895)"
+    ]
   },
   {
-    "codigo_escaner": ["5015759004846"],
+    "codigo_escaner": [
+      "5015759004846"
+    ],
     "foto_portada": "img/cervezas/trooper-iron-maiden.png",
     "nombre": "Trooper Iron Maiden",
     "alc": "4.7%",
@@ -552,18 +672,24 @@
       "nariz": "Aromas cítricos y florales provenientes de los lúpulos Bobek, Goldings y Cascade.",
       "boca": "Es una cerveza muy equilibrada con sabores a malta tostada y bizcocho, seguidos de un final amargo cítrico muy refrescante."
     },
-    "maridaje": ["Carnes", "Quesos", "Picante"],
+    "maridaje": [
+      "Carnes",
+      "Quesos",
+      "Picante"
+    ],
     "historia_origen": [
       "Todo comenzó cuando Iron Maiden buscaba crear una cerveza propia y contactó con Robinsons Brewery (Stockport), una de las cerveceras familiares más antiguas de Inglaterra (1838).",
       "Se inspira en la famosa canción \"The Trooper\", que narra la Carga de la Brigada Ligera en la Batalla de Balaclava, y presenta a Eddie con el uniforme de soldado de la época.",
       "Bruce Dickinson, vocalista de la banda y gran aficionado a las cervezas tradicionales, participó personalmente en el desarrollo de la receta junto al maestro cervecero Martyn Weeks."
     ],
     "premios_logros": [
-  "International Beer Challenge — Oro (2021)"
-]
+      "International Beer Challenge — Oro (2021)"
+    ]
   },
   {
-    "codigo_escaner": ["4054500141417"],
+    "codigo_escaner": [
+      "4054500141417"
+    ],
     "foto_portada": "img/cervezas/duff-lager-bier-hell.png",
     "nombre": "Duff Lager Bier Hell",
     "alc": "4.9%",
@@ -587,7 +713,9 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": ["8908010587004"],
+    "codigo_escaner": [
+      "8908010587004"
+    ],
     "foto_portada": "img/cervezas/hopper-witbier.png",
     "nombre": "Hopper Witbier",
     "alc": "4.9%",
@@ -606,7 +734,11 @@
       "nariz": "Aromas cítricos (cáscara de naranja) y especiados (cilantro).",
       "boca": "Refrescante, cuerpo cremoso, sabores frutales y un final seco con amargor muy bajo."
     },
-    "maridaje": ["Mariscos", "Quesos", "Postres"],
+    "maridaje": [
+      "Mariscos",
+      "Quesos",
+      "Postres"
+    ],
     "historia_origen": [
       "El nombre \"Hopper\" hace referencia al lúpulo (hop), y su estética está inspirada en la arquitectura gótica y el estilo de vida relajado de los cafés europeos.",
       "No es un invento moderno: los maestros cerveceros de De Brabandere rescataron una receta tradicional de más de 100 años.",
@@ -615,7 +747,9 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": ["4260134390019"],
+    "codigo_escaner": [
+      "4260134390019"
+    ],
     "foto_portada": "img/cervezas/kirin-ichiban.png",
     "nombre": "Kirin Ichiban",
     "alc": "5.0%",
@@ -634,21 +768,29 @@
       "nariz": "Aromas suaves a cereal, pan fresco y un toque floral muy leve.",
       "boca": "Cuerpo ligero, equilibrada y muy limpia. Sabor inicial a malta dulce con un final seco y amargor sutil."
     },
-    "maridaje": ["Carnes", "Aves", "Pescados", "Mariscos", "Picante"],
+    "maridaje": [
+      "Carnes",
+      "Aves",
+      "Pescados",
+      "Mariscos",
+      "Picante"
+    ],
     "historia_origen": [
       "En 1885, un grupo de empresarios escoceses y japoneses adquirió la cervecería de Copeland y fundó la Japan Brewery Company para producir cerveza al estilo europeo en suelo nipón.",
       "Fue creada bajo un concepto revolucionario: utilizar únicamente el primer mosto extraído de la malta para lograr una pureza y suavidad superiores.",
       "La compañía lanzó su primera cerveza bajo la marca Kirin, nombre de una criatura mitológica que simboliza buena suerte."
     ],
     "premios_logros": [
-  "World Beer Awards — Oro (2022)",
-  "World Beer Awards — Oro (2025)",
-  "International Brewing Awards — Oro (2024)",
-  "Country Winner (2022)"
-]
+      "World Beer Awards — Oro (2022)",
+      "World Beer Awards — Oro (2025)",
+      "International Brewing Awards — Oro (2024)",
+      "Country Winner (2022)"
+    ]
   },
   {
-    "codigo_escaner": ["4054500141363"],
+    "codigo_escaner": [
+      "4054500141363"
+    ],
     "foto_portada": "img/cervezas/hop-rider-session-ipa.png",
     "nombre": "Hop Rider Session IPA",
     "alc": "4.9%",
@@ -667,7 +809,14 @@
       "nariz": "Aromas frescos a cítricos (pomelo), frutas tropicales (piña) y un toque herbal.",
       "boca": "Cuerpo ligero y acuoso. Sabores frutales con amargor moderado, seco y muy refrescante."
     },
-    "maridaje": ["Pescados", "Mariscos", "Ensaladas", "Frutas", "Quesos", "Picante"],
+    "maridaje": [
+      "Pescados",
+      "Mariscos",
+      "Ensaladas",
+      "Frutas",
+      "Quesos",
+      "Picante"
+    ],
     "historia_origen": [
       "Nace en Mannheim (Alemania), elaborada por Privatbrauerei Eichbaum, fundada en 1679 y la empresa más antigua de su ciudad.",
       "Se lanzó al mercado global en 2020 tras lograr la receta final en 2019 después de testear más de 200 lotes de prueba con distintas maltas y lúpulos.",
@@ -676,7 +825,9 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": ["8593868110193"],
+    "codigo_escaner": [
+      "8593868110193"
+    ],
     "foto_portada": "img/cervezas/staropramen.png",
     "nombre": "Staropramen",
     "alc": "5.0%",
@@ -695,7 +846,12 @@
       "nariz": "Aromas limpios a pan fresco, grano y un toque herbal/floral.",
       "boca": "Cuerpo medio, sabor equilibrado entre malta dulce y un final amargo, seco y refrescante."
     },
-    "maridaje": ["Carnes", "Mariscos", "Quesos", "Embutidos"],
+    "maridaje": [
+      "Carnes",
+      "Mariscos",
+      "Quesos",
+      "Embutidos"
+    ],
     "historia_origen": [
       "En 1911 registraron legalmente el nombre Staropramen (que significa \"fuente antigua\"), inspirado en los manantiales de agua pura que utilizaban.",
       "Dos ingenieros locales, Gustav Noback y František Ringhoffer, diseñaron una de las fábricas más modernas de la época.",
@@ -704,7 +860,9 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": ["8712000054212"],
+    "codigo_escaner": [
+      "8712000054212"
+    ],
     "foto_portada": "img/cervezas/tiger.png",
     "nombre": "Tiger",
     "alc": "5.0%",
@@ -723,21 +881,29 @@
       "nariz": "Aromas muy suaves a pan, cereales dulces (gracias al uso de arroz en su receta) y un fondo cítrico muy sutil.",
       "boca": "Extremadamente ligera, refrescante y fácil de beber. Tiene una carbonatación viva, dulzor suave de malta y un amargor final casi imperceptible."
     },
-    "maridaje": ["Pescados", "Mariscos", "Pastas", "Arroces", "Picante"],
+    "maridaje": [
+      "Pescados",
+      "Mariscos",
+      "Pastas",
+      "Arroces",
+      "Picante"
+    ],
     "historia_origen": [
       "En 1932 logró el hito técnico de ser la primera cerveza lager del mundo elaborada con éxito en pleno clima tropical. Un tigre real que se coló bajo una mesa de billar del Raffles Hotel de Singapur inspiró a los fundadores.",
       "El tigre representa el vigor y la audacia en Asia, y dio lugar al famoso lema \"Time for a Tiger\" (\"Hora de un Tigre\").",
       "Durante la ocupación japonesa de Singapur (1942-1945) la fábrica no cerró debido a su enorme popularidad. Con los años Heineken absorbió la división (hoy Heineken Asia Pacific)."
     ],
     "premios_logros": [
-  "World Beer Awards — Oro (2025)",
-  "World Beer Cup — Oro (2004)",
-  "International-Style Lager — Oro (2010)",
-  "International Brewing Awards — Oro (1998)"
-]
+      "World Beer Awards — Oro (2025)",
+      "World Beer Cup — Oro (2004)",
+      "International-Style Lager — Oro (2010)",
+      "International Brewing Awards — Oro (1998)"
+    ]
   },
   {
-    "codigo_escaner": ["8436626620056"],
+    "codigo_escaner": [
+      "8436626620056"
+    ],
     "foto_portada": "img/cervezas/pasion-purpura.png",
     "nombre": "Pasión Púrpura",
     "alc": "5.9%",
@@ -756,7 +922,11 @@
       "nariz": "Aroma intenso y floral a lavanda, equilibrado con sutiles toques de frutas tropicales.",
       "boca": "Sabor limpio a lavanda, trago fácil y muy refrescante, con un amargor moderado bien integrado."
     },
-    "maridaje": ["Carnes", "Quesos", "Embutidos"],
+    "maridaje": [
+      "Carnes",
+      "Quesos",
+      "Embutidos"
+    ],
     "historia_origen": [
       "Nace como el proyecto de fin de máster de Elima Sanz, una joven ingeniera de Brihuega, en la Universidad de Alcalá en 2021.",
       "El reto fue crear una cerveza de lavanda con un color morado 100% natural, logrado usando maíz morado y flores de guisante de mariposa.",
@@ -765,7 +935,9 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": ["8437019878757"],
+    "codigo_escaner": [
+      "8437019878757"
+    ],
     "foto_portada": "img/cervezas/mica-rural-rubia.png",
     "nombre": "Mica Rural Rubia",
     "alc": "4.5%",
@@ -784,21 +956,27 @@
       "nariz": "Aromas frescos con toques de malta tostada y tenues notas florales y herbáceas.",
       "boca": "Entrada dulce y maltosa (recuerda a caramelo o cebada fresca), que se equilibra rápidamente con un amargor muy tenue y toques frutales sutiles."
     },
-    "maridaje": ["Mariscos", "Quesos", "Embutidos"],
+    "maridaje": [
+      "Mariscos",
+      "Quesos",
+      "Embutidos"
+    ],
     "historia_origen": [
       "Creada en 2014 por Juan Cereijo en Fuentenebro (Burgos), con fábrica en Aranda de Duero, como un proyecto rural para elaborar cerveza artesana en plena Ribera del Duero usando cebada local.",
       "Su nombre homenajea al mineral brillante de la sierra local y destaca por su modelo de economía circular y apoyo al empleo rural.",
       "En 2026 dio un paso radical al eliminar toda producción alcohólica para convertirse en la primera cervecera española 100% sin alcohol, sin gluten y baja en calorías."
     ],
     "premios_logros": [
-  "World Beer Challenge — Plata (2018)",
-  "Certamen Cerveza Artesana — Oro (2024)",
-  "World Beer Challenge — Plata (2016)",
-  "Brewsky Awards — Oro (2021)"
-]
+      "World Beer Challenge — Plata (2018)",
+      "Certamen Cerveza Artesana — Oro (2024)",
+      "World Beer Challenge — Plata (2016)",
+      "Brewsky Awards — Oro (2021)"
+    ]
   },
   {
-    "codigo_escaner": ["7840050004992"],
+    "codigo_escaner": [
+      "7840050004992"
+    ],
     "foto_portada": "img/cervezas/pilsen-clasica.png",
     "nombre": "Pilsen Clásica",
     "alc": "5.0%",
@@ -817,19 +995,26 @@
       "nariz": "Aromas suaves a grano fresco, pan blanco y un toque sutil de lúpulo herbal.",
       "boca": "Cuerpo ligero, muy refrescante, de amargor bajo y con un final seco y limpio."
     },
-    "maridaje": ["Pescados", "Ensaladas", "Frutas", "Embutidos"],
+    "maridaje": [
+      "Pescados",
+      "Ensaladas",
+      "Frutas",
+      "Embutidos"
+    ],
     "historia_origen": [
       "El término \"Pilsen'i\" combina la marca con el sufijo guaraní \"-i\" (pequeño), usado por la gente para pedir la botella clásica pequeña (269 ml o 340 ml).",
       "En 1912 los hermanos Juan y Pedro Bossio fundan la Cervecería Nacional en Asunción y lanzan \"Pilsen Nacional\" el 12 de octubre.",
       "En 1928 el Grupo Bemberg compra la empresa y nace Cervecería Paraguaya S.A. (Cervepar). En 1995 la producción se traslada a su megaplanta actual en Ypané."
     ],
     "premios_logros": [
-  "Monde Selection — Oro (2022)",
-  "World Beer Cup — Plata (2006)"
-]
+      "Monde Selection — Oro (2022)",
+      "World Beer Cup — Plata (2006)"
+    ]
   },
   {
-    "codigo_escaner": ["8411327014410"],
+    "codigo_escaner": [
+      "8411327014410"
+    ],
     "foto_portada": "img/cervezas/brutus-the-beer.png",
     "nombre": "Brutus The Beer",
     "alc": "5.0%",
@@ -848,7 +1033,11 @@
       "nariz": "Aroma ligero a cereal y pan blanco, con sutiles notas de frutas blancas y un fondo herbal.",
       "boca": "Cuerpo ligero, muy refrescante y equilibrada. Combina el dulzor de la malta con un amargor suave y un final seco."
     },
-    "maridaje": ["Pastas", "Arroces", "Quesos"],
+    "maridaje": [
+      "Pastas",
+      "Arroces",
+      "Quesos"
+    ],
     "historia_origen": [
       "Creada en Sitges (Barcelona) en 2015 por Jordi Calvet, Joan Pujol y Carlo Pozzali, uniendo la moda, el diseño vanguardista y la tradición cervecera alemana.",
       "Inicialmente se producía en Baviera (Alemania) con distribución exclusiva en locales de tendencia de Ibiza, Tarifa, Madrid y Barcelona.",
@@ -857,7 +1046,9 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": ["8411090019346"],
+    "codigo_escaner": [
+      "8411090019346"
+    ],
     "foto_portada": "img/cervezas/el-alcazar.png",
     "nombre": "El Alcázar",
     "alc": "6.0%",
@@ -876,7 +1067,11 @@
       "nariz": "Intensas notas aromáticas de cereal tostado y galleta aportadas por la malta Biscuit, equilibradas con sutiles matices frutales y cítricos (maracuyá, mango, lima) del lúpulo Citra.",
       "boca": "Cuerpo medio y trago muy refrescante. Entrada suave pero con sabor intenso donde destaca un amargor característico, limpio y ligeramente frutal, dejando un regusto prolongado y seco."
     },
-    "maridaje": ["Pescados", "Quesos", "Embutidos"],
+    "maridaje": [
+      "Pescados",
+      "Quesos",
+      "Embutidos"
+    ],
     "historia_origen": [
       "Tiene sus raíces en 1921, cuando se abrió la primera fábrica en el centro de Jaén bajo el nombre \"El Lagarto\". El 28 de febrero de 1928 nació oficialmente la sociedad anónima El Alcázar.",
       "Su nombre rinde homenaje al Castillo de Santa Catalina, fortaleza conocida por los jiennenses como el alcázar nuevo, y su icónica botella recupera el característico color verde de 1928.",
@@ -885,7 +1080,9 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": ["8410655007101"],
+    "codigo_escaner": [
+      "8410655007101"
+    ],
     "foto_portada": "img/cervezas/magna-rubia.png",
     "nombre": "Magna Rubia",
     "alc": "5.7%",
@@ -904,11 +1101,50 @@
       "nariz": "Equilibrada y fresca, con aromas principales a malta tostada, cereal y pan, acompañados de notas herbales, florales y ligeros matices a fruta blanca madura.",
       "boca": "Cuerpo medio y textura sedosa, con una entrada ligeramente dulce de la malta que da paso a un amargor moderado, firme y nítido, dejando un regusto seco y persistente."
     },
-    "maridaje": ["Carnes", "Mariscos", "Quesos"],
+    "maridaje": [
+      "Carnes",
+      "Mariscos",
+      "Quesos"
+    ],
     "historia_origen": [
       "Nació en 2019 como la apuesta de Cervezas San Miguel para ofrecer una rubia más intensa y compleja, gestada en sus centros de producción de Málaga y Burgos.",
       "Su rasgo distintivo es la técnica de lupulación en tres tiempos durante la ebullición del mosto con lúpulos alemanes y estadounidenses.",
       "Su etiqueta rompió con el tradicional amarillo de San Miguel apostando por tonos oscuros y dorados metalizados."
+    ],
+    "premios_logros": []
+  },
+  {
+    "codigo_escaner": [
+      "8052211630073"
+    ],
+    "foto_portada": "img/cervezas/welfbrau-premium-pils.png",
+    "nombre": "WelfBräu Premium Pils",
+    "alc": "4.9%",
+    "ibu": 25,
+    "ebc": 6,
+    "estilo": "German Pilsner",
+    "maltas_lupulos": "Malta de cebada Pilsen y lúpulos nobles alemanes",
+    "anio": null,
+    "ciudad_pais": "Alemania 🇩🇪",
+    "fabricante": "WelfBräu",
+    "beer_glass": "PILSNER",
+    "temperatura_servicio": "4° - 6°C",
+    "foto_servida": "",
+    "notas_cata": {
+      "vista": "Color amarillo pálido y brillante, con una corona de espuma blanca, densa y persistente.",
+      "nariz": "Aromas limpios y frescos donde predominan las notas herbales y florales del lúpulo, acompañadas de un suave trasfondo de malta.",
+      "boca": "Entrada ligera y refrescante, con un amargor limpio y equilibrado que da paso a un final seco y muy fácil de beber."
+    },
+    "maridaje": [
+      "Pescados",
+      "Aves",
+      "Ensaladas",
+      "Quesos"
+    ],
+    "historia_origen": [
+      "WelfBräu es una marca de cerveza profundamente arraigada en la tradición cervecera alemana, rindiendo homenaje en su nombre a la histórica dinastía de los Güelfos (Welfen).",
+      "Esta variedad Premium Pils ha sido elaborada siguiendo los estrictos estándares de pureza alemanes (Reinheitsgebot), utilizando únicamente agua pura, malta y lúpulo seleccionado.",
+      "Diseñada para satisfacer a los amantes de las lagers clásicas, representa el equilibrio perfecto entre la tradición artesanal y la frescura que demanda el consumidor actual."
     ],
     "premios_logros": []
   }

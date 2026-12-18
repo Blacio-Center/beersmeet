@@ -138,10 +138,9 @@ body {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 0.75rem;
 }
-
 .card {
   background: var(--surface);
   border: 1.5px solid var(--border);
@@ -161,11 +160,11 @@ body {
 
 .card-media {
   background: radial-gradient(circle at center, #3b2d22 0%, #1d1611 100%);
-  height: 175px;
+  height: 140px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem;
+  padding: 0.5rem;
   border-bottom: 2px solid var(--accent);
 }
 
@@ -664,29 +663,34 @@ body {
   /* 2 columnas compactas en móvil */
   .grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.7rem;
+    gap: 0.5rem;
   }
 
   .card-media {
-    height: 135px;
-    padding: 0.55rem;
+    height: 100px;
+    padding: 0.4rem;
   }
 
   .card-body {
-    padding: 0.6rem;
-    gap: 0.25rem;
+    padding: 0.45rem 0.5rem;
+    gap: 0.15rem;
+  }
+
+  .card-style {
+    font-size: 0.62rem;
   }
 
   .card-title {
-    font-size: 0.84rem;
+    font-size: 0.78rem;
+    line-height: 1.2;
   }
 
   .card-origin {
-    font-size: 0.72rem;
+    font-size: 0.68rem;
   }
 
   .card-metrics {
-    font-size: 0.68rem;
-    padding-top: 0.45rem;
+    font-size: 0.64rem;
+    padding-top: 0.35rem;
   }
 }

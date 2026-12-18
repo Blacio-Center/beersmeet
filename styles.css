@@ -1,0 +1,692 @@
+:root {
+  /* Paleta extraída de tu emblema BEERSMEET */
+  --bg: #efe5d1;             /* Fondo crema pergamino */
+  --surface: #f7f1e3;        /* Fondo de tarjetas y bloques */
+  --surface-2: #e6d8be;      /* Cajas secundarias (chips, contador) */
+  --border: #c9b490;         /* Bordes suaves */
+  --text: #2e2219;           /* Marrón tinta oscura */
+  --muted: #634d3b;          /* Marrón medio para etiquetas */
+  --accent: #b88132;         /* Dorado cebada */
+  --copper: #9a5226;         /* Cobre */
+  --accent-soft: rgba(184, 129, 50, 0.16);
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(46, 34, 25, 0.045) 1px, transparent 0);
+  background-size: 16px 16px;
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Tipografía slab serif limpia estilo Beersmeet */
+.brand-fallback,
+.card-title,
+.detail-header h2,
+#modal-titulo,
+.section-block h3 {
+  font-family: "Besley", Georgia, serif;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+/* Cabecera */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(239, 229, 209, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--border);
+  padding: 1rem 1.25rem;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.brand-logo {
+  display: block;
+  height: 95px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-wordmark {
+  display: block;
+  height: 38px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+}
+
+.brand-fallback {
+  font-size: 1.65rem;
+}
+
+.stats {
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.controls {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.controls input,
+.controls select {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  padding: 0.7rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.controls input {
+  flex: 1 1 280px;
+}
+
+.controls select {
+  flex: 0 1 220px;
+}
+
+.controls input:focus,
+.controls select:focus {
+  border-color: var(--copper);
+}
+
+/* Catálogo */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(46, 34, 25, 0.08);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--copper);
+}
+
+.card-media {
+  background: radial-gradient(circle at center, #3b2d22 0%, #1d1611 100%);
+  height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.card-media img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55));
+}
+
+.card-body {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+.card-style {
+  font-size: 0.7rem;
+  color: var(--copper);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.card-origin {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.card-metrics {
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.card-metrics strong {
+  color: var(--text);
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 3rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(29, 22, 17, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.modal-card {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  border: 2px solid var(--text);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2.8rem 1.25rem 1.5rem; /* Espacio arriba para que la X no pise la foto */
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 5;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: var(--copper);
+}
+
+/* Visor de foto compacto */
+.photo-stage {
+  background: radial-gradient(circle at center, #3b2d22 0%, #1d1611 100%);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 0.10rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+
+.photo-stage img {
+  display: block;
+  max-height: 260px; /* Súbelo a 260px si la quieres más grande */
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+}
+.photo-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.photo-tab {
+  background: rgba(239, 229, 209, 0.14);
+  color: var(--bg);
+  border: 1px solid var(--accent);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.photo-tab.active {
+  background: var(--accent);
+  color: #1d1611;
+}
+
+/* Cabecera de ficha */
+.detail-header {
+  margin-bottom: 0.85rem;
+  text-align: center; /* Centra el título de la cerveza */
+}
+.detail-header h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Ficha técnica compacta en 4 líneas */
+.spec-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.spec-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.spec-metrics,
+.spec-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.spec-metrics {
+  font-size: 0.95rem;
+  color: var(--copper);
+}
+
+.metric-inline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.metric-inline small {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.spec-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.spec-stack .spec-line {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.spec-stack .spec-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.spec-stack .spec-style {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--copper);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.sep {
+  color: var(--border);
+  font-weight: 700;
+}
+
+.origin-badge,
+.factory-badge,
+.glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pin-svg,
+.factory-svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.factory-svg {
+  color: var(--text);
+}
+
+.flag-icon {
+  width: 18px;
+  height: auto;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.glass-badge img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Secciones inferiores unificadas */
+.section-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  margin-top: 0.45rem;
+}
+
+.section-block h3 {
+  font-size: 0.95rem;
+  color: var(--copper);
+  margin-bottom: 0.45rem;
+}
+
+.cata-list {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.cata-list strong {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.pairing-svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--copper);
+}
+
+.story-list,
+.awards-list {
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* Ajuste para móvil */
+@media (max-width: 600px) {
+  .brand {
+    gap: 0.45rem;
+  }
+
+  .brand-logo {
+    height: 65px;
+  }
+
+  .brand-wordmark {
+    height: 20px;
+    max-width: 120px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand {
+    gap: 0.45rem;
+  }
+
+  .brand-logo {
+    height: 48px;
+  }
+
+  .brand-wordmark {
+    height: 20px;
+    max-width: 120px;
+  }
+
+  /* Título principal del modal más compacto en móvil */
+  .detail-header h2,
+  #modal-titulo {
+    font-size: clamp(0.95rem, 4.4vw, 1.2rem);
+    line-height: 1.25;
+  }
+}
+
+/* Métricas (Grados, IBU, EBC) en una sola línea en móvil */
+  .spec-metrics {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.3rem;
+    padding: 0.5rem 0.65rem;
+    font-size: clamp(0.72rem, 3.1vw, 0.85rem);
+    white-space: nowrap;
+  }
+
+  .spec-metrics .metric-inline {
+    gap: 0.2rem;
+  }
+
+  .spec-metrics .metric-inline small {
+    font-size: clamp(0.65rem, 2.7vw, 0.75rem);
+  }
+
+  /* Indicar que la foto del modal se puede ampliar */
+.photo-stage img {
+  cursor: zoom-in;
+}
+
+/* Visor de zoom a pantalla completa */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(20, 15, 11, 0.92);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  cursor: zoom-out;
+}
+
+.lightbox img {
+  max-width: 92vw;
+  max-height: 88vh;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.65));
+  cursor: default;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--bg);
+  color: var(--text);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: var(--accent);
+}
+
+/* Empujar el pie de página siempre al fondo */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  flex: 1;
+  width: 100%;
+}
+
+/* Pie de página */
+.footer {
+  background: #1d1611;
+  color: var(--bg);
+  border-top: 2px solid var(--accent);
+  text-align: center;
+  padding: 1rem 1.25rem;
+  font-size: 0.88rem;
+}
+
+.footer strong {
+  color: #ffffff;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 600; /* Igual que Blacio Center, sin negrita excesiva */
+}
+
+.footer-brand {
+  color: var(--accent); /* Turquesa Blacio Center (cámbialo a var(--accent) si lo prefieres dorado) */
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.footer-brand:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* Frase de bienvenida en la portada */
+.intro-tagline {
+  font-family: "Besley", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-align: center;
+  color: var(--text); /* Cambia a var(--muted) si la prefieres en marrón más suave */
+  font-size: 1.05rem;
+  max-width: 660px;
+  margin: 0 auto 1.35rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .intro-tagline {
+    font-size: 0.92rem;
+    margin-bottom: 1rem;
+  }
+
+  /* 2 columnas compactas en móvil */
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.7rem;
+  }
+
+  .card-media {
+    height: 135px;
+    padding: 0.55rem;
+  }
+
+  .card-body {
+    padding: 0.6rem;
+    gap: 0.25rem;
+  }
+
+  .card-title {
+    font-size: 0.84rem;
+  }
+
+  .card-origin {
+    font-size: 0.72rem;
+  }
+
+  .card-metrics {
+    font-size: 0.68rem;
+    padding-top: 0.45rem;
+  }
+}

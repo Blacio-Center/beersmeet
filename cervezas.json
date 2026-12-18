@@ -1,0 +1,57 @@
+[
+  {
+    "codigo_escaner": ["4002631001234"],
+    "foto_portada": "img/cervezas/hop-rider-lata.webp",
+    "nombre": "Hop Rider Wheat Pale Ale",
+    "alc": "5.6%",
+    "ibu": 25,
+    "ebc": 8,
+    "estilo": "Pale Ale, Trigo",
+    "maltas_lupulos": "Malta de trigo. Lúpulos Citra y Hallertauer Blanc",
+    "anio": 2020,
+    "ciudad_pais": "Mannheim, Alemania 🇩🇪",
+    "fabricante": "Privatbrauerei Eichbaum",
+    "beer_glass": "WEIZEN",
+    "temperatura_servicio": "6° - 8°C",
+    "foto_servida": "img/cervezas/hop-rider-vaso.webp",
+    "notas_cata": {
+      "vista": "Color dorado turbio con espuma blanca y cremosa.",
+      "nariz": "Aromas cítricos (limón/pomelo) y frutales sobre una base de pan y levadura.",
+      "boca": "Entrada suave de malta, cuerpo ligero y un amargor refrescante con toque especiado."
+    },
+    "maridaje": ["Aves", "Ensaladas", "Pescado", "Quesos suaves"],
+    "historia_origen": [
+      "Elaborada por Privatbrauerei Eichbaum en Mannheim, una cervecera alemana con siglos de tradición.",
+      "Combina el carácter refrescante de las cervezas de trigo alemanas con el perfil aromático de los lúpulos modernos."
+    ],
+    "premios_logros": []
+  },
+  {
+    "codigo_escaner": ["8714800012345"],
+    "foto_portada": "img/cervezas/8-6-original-lata.webp",
+    "nombre": "8.6 Original Intense Blond",
+    "alc": "8.6%",
+    "ibu": 18,
+    "ebc": 15,
+    "estilo": "Strong Lager",
+    "maltas_lupulos": "Malta de cebada, trigo, agua mineral de manantial propio y lúpulo",
+    "anio": 1986,
+    "ciudad_pais": "Lieshout, Holanda 🇳🇱",
+    "fabricante": "Swinkels Family Brewers",
+    "beer_glass": "CALIZ",
+    "temperatura_servicio": "6° - 8°C",
+    "foto_servida": "img/cervezas/8-6-original-vaso.webp",
+    "notas_cata": {
+      "vista": "Color dorado intenso y brillante con espuma blanca consistente.",
+      "nariz": "Aromas a malta dulce, notas de cereales, fruta y un toque ligero de anís.",
+      "boca": "Cuerpo robusto, sabor a malta con matices frutales y un final cálido con regusto a regaliz."
+    },
+    "maridaje": ["Carnes", "Aves", "Embutidos", "Comida picante"],
+    "historia_origen": [
+      "Nace en Lieshout, Holanda, en la cervecera Royal Swinkels (antes Bavaria), empresa familiar con más de 300 años de historia.",
+      "Su nombre homenajea al año de creación y a su graduación alcohólica.",
+      "Adoptó el lobo como símbolo de independencia y fuerza."
+    ],
+    "premios_logros": ["Medalla de Oro - Monde Selection"]
+  }
+]

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEERSMEET</title>
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <link rel="apple-touch-icon" href="img/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Besley:wght@700;800;900&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <img
+          src="img/logo.png"
+          alt=""
+          class="brand-logo"
+          onerror="this.style.display='none';"
+        />
+        <img
+          src="img/logo2.png"
+          alt="Beersmeet"
+          class="brand-wordmark"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <span class="brand-fallback" style="display:none;">Beersmeet</span>
+      </div>
+      <div class="stats" id="contador-cervezas">0 cervezas</div>
+    </div>
+
+    <div class="controls">
+      <input
+        type="search"
+        id="buscador"
+        placeholder="Buscar por nombre, estilo, país, fabricante o código de barras..."
+        autocomplete="off"
+      />
+      <select id="filtro-estilo">
+        <option value="">Todos los estilos</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="intro-tagline">
+      "Conoce más sobre tu cerveza favorita y descubre nuevos estilos"
+    </p>
+
+    <section id="catalogo" class="grid" aria-live="polite"></section>
+    <p id="sin-resultados" class="empty hidden">No se encontraron cervezas con esa búsqueda.</p>
+  </main>
+
+
+  <footer class="footer">
+    <p>
+      &copy; 2026 <strong>Beersmeet</strong> &middot; Un proyecto de
+      <a href="https://blaciocenter.com" target="_blank" rel="noopener noreferrer" class="footer-brand">Blacio Center</a>
+    </p>
+  </footer>
+
+  <!-- Modal de ficha detallada -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <article class="modal-card">
+      <button class="modal-close" id="modal-cerrar" aria-label="Cerrar ficha">&times;</button>
+      <div id="modal-contenido"></div>
+    </article>
+  </div>
+
+  <!-- Visor de zoom para la imagen -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button class="lightbox-close" id="lightbox-cerrar" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

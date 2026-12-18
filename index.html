@@ -42,6 +42,19 @@
       <select id="filtro-estilo">
         <option value="">Todos los estilos</option>
       </select>
+      <button type="button" id="btn-escanear" class="btn-scan" title="Escanear código de barras">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+          <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+          <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+          <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+          <line x1="7" y1="8" x2="7" y2="16" />
+          <line x1="11" y1="8" x2="11" y2="16" />
+          <line x1="14" y1="8" x2="14" y2="16" />
+          <line x1="17" y1="8" x2="17" y2="16" />
+        </svg>
+        <span>Escanear</span>
+      </button>
     </div>
   </header>
 
@@ -76,6 +89,20 @@
     <button class="lightbox-close" id="lightbox-cerrar" aria-label="Cerrar imagen">&times;</button>
     <img id="lightbox-img" src="" alt="" />
   </div>
+
+  <!-- Modal del escáner de código de barras -->
+  <div id="scanner-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Escanear código de barras">
+    <div class="modal-backdrop" id="scanner-backdrop"></div>
+    <div class="modal-card scanner-card">
+      <button class="modal-close" id="scanner-cerrar" aria-label="Cerrar escáner">&times;</button>
+      <h3 class="scanner-title">Apunta al código de barras</h3>
+      <div id="scanner-reader"></div>
+      <p id="scanner-estado" class="scanner-status">Iniciando cámara...</p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="app.js"></script>
 
   <script src="app.js"></script>
 </body>

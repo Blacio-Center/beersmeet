@@ -346,3 +346,93 @@ document.addEventListener("keydown", (e) => {
     lightbox.classList.add("hidden");
   }
 });
+
+/* Escáner de código de barras con cámara */
+const btnEscanear = document.getElementById("btn-escanear");
+const scannerModal = document.getElementById("scanner-modal");
+const scannerBackdrop = document.getElementById("scanner-backdrop");
+const scannerCerrar = document.getElementById("scanner-cerrar");
+const scannerEstado = document.getElementById("scanner-estado");
+const buscadorInput = document.getElementById("buscador");
+const filtroEstiloSelect = document.getElementById("filtro-estilo");
+
+let html5QrCode = null;
+let escaneando = false;
+
+async function abrirEscaner() {
+  scannerModal.classList.remove("hidden");
+  scannerEstado.textContent = "Iniciando cámara...";
+
+  try {
+    if (!html5QrCode) {
+      html5QrCode = new Html5Qrcode("scanner-reader", {
+        formatsToSupport: [
+          Html5QrcodeSupportedFormats.EAN_13,
+          Html5QrcodeSupportedFormats.EAN_8,
+          Html5QrcodeSupportedFormats.UPC_A,
+          Html5QrcodeSupportedFormats.UPC_E,
+          Html5QrcodeSupportedFormats.CODE_128
+        ],
+        verbose: false
+      });
+    }
+
+    await html5QrCode.start(
+      { facingMode: "environment" },
+      {
+        fps: 10,
+        qrbox: { width: 250, height: 130 }
+      },
+      (codigoLeido) => {
+        if (navigator.vibrate) navigator.vibrate(100);
+        cerrarEscaner();
+
+        // Limpia el filtro de estilo para asegurar que encuentre la cerveza
+        if (filtroEstiloSelect) {
+          filtroEstiloSelect.value = "";
+          filtroEstiloSelect.dispatchEvent(new Event("change"));
+        }
+
+        // Busca el código escaneado
+        buscadorInput.value = codigoLeido.trim();
+        buscadorInput.dispatchEvent(new Event("input"));
+
+        // Si solo coincide 1 cerveza, abre su ficha directamente
+        setTimeout(() => {
+          const tarjetas = document.querySelectorAll("#catalogo .card");
+          if (tarjetas.length === 1) {
+            tarjetas[0].click();
+          }
+        }, 120);
+      },
+      () => {
+        // Ignora los frames sin código detectado
+      }
+    );
+
+    escaneando = true;
+    scannerEstado.textContent = "Coloca el código de barras dentro del recuadro";
+  } catch (err) {
+    scannerEstado.textContent =
+      "No se pudo abrir la cámara. Comprueba los permisos y que la web esté en HTTPS.";
+  }
+}
+
+async function cerrarEscaner() {
+  if (html5QrCode && escaneando) {
+    try {
+      await html5QrCode.stop();
+    } catch (e) {}
+    escaneando = false;
+  }
+  scannerModal.classList.add("hidden");
+}
+
+btnEscanear.addEventListener("click", abrirEscaner);
+scannerCerrar.addEventListener("click", cerrarEscaner);
+scannerBackdrop.addEventListener("click", cerrarEscaner);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !scannerModal.classList.contains("hidden")) {
+    cerrarEscaner();
+  }
+});

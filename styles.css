@@ -538,13 +538,14 @@ body {
   }
 }
 
-/* Métricas (Grados, IBU, EBC) en una sola línea en móvil */
+@media (max-width: 600px) {
+  /* Bloque de Grados, IBU y EBC un poco más grande en una sola línea */
   .spec-metrics {
     flex-wrap: nowrap;
     justify-content: space-between;
-    gap: 0.3rem;
-    padding: 0.5rem 0.65rem;
-    font-size: clamp(0.72rem, 3.1vw, 0.85rem);
+    gap: 0.2rem;
+    padding: 0.5rem 0.55rem;
+    font-size: clamp(0.8rem, 3.5vw, 0.92rem);
     white-space: nowrap;
   }
 
@@ -553,14 +554,14 @@ body {
   }
 
   .spec-metrics .metric-inline small {
-    font-size: clamp(0.65rem, 2.7vw, 0.75rem);
+    font-size: clamp(0.72rem, 3vw, 0.82rem);
   }
+}
 
-  /* Indicar que la foto del modal se puede ampliar */
+/* Indicar que la foto del modal se puede ampliar */
 .photo-stage img {
   cursor: zoom-in;
 }
-
 /* Visor de zoom a pantalla completa */
 .lightbox {
   position: fixed;
@@ -693,4 +694,73 @@ body {
     font-size: 0.64rem;
     padding-top: 0.35rem;
   }
+  /* Etiquetas de maridaje más pequeñas y compactas */
+  .chips {
+    gap: 0.35rem;
+  }
+
+  .chip {
+    padding: 0.2rem 0.55rem;
+    font-size: 0.74rem;
+    gap: 0.2rem;
+  }
+
+  .pairing-svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+
+/* Botón de escáner en la barra de controles */
+.btn-scan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: var(--text);
+  color: var(--bg);
+  border: 1.5px solid var(--text);
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-scan:hover {
+  background: var(--copper);
+  border-color: var(--copper);
+}
+
+/* Modal del escáner */
+.scanner-card {
+  max-width: 440px;
+  text-align: center;
+}
+
+.scanner-title {
+  font-family: "Besley", Georgia, serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--text);
+  margin-bottom: 0.85rem;
+}
+
+#scanner-reader {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--accent);
+  background: #1d1611;
+}
+
+.scanner-status {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 600;
 }

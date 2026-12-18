@@ -36,11 +36,9 @@
   },
   {
     "codigo_escaner": [
-      "8714800047494",
-      "8714800004114",
-      "8714800047548"
+      "8714800047494"
     ],
-    "foto_portada": "img/cervezas/8-6-original-intense-blond.webp",
+    "foto_portada": "img/cervezas/86original.webp",
     "nombre": "8.6 Original Intense Blond",
     "alc": "8.6%",
     "ibu": 18,
@@ -1119,7 +1117,7 @@
     "codigo_escaner": [
       "8052211630073"
     ],
-    "foto_portada": "img/cervezas/welfbrau-premium-pils.webp",
+    "foto_portada": "img/cervezas/welf.webp",
     "nombre": "WelfBräu Premium Pils",
     "alc": "4.9%",
     "ibu": 25,
@@ -1133,57 +1131,19 @@
     "temperatura_servicio": "4° - 6°C",
     "foto_servida": "",
     "notas_cata": {
-      "vista": "Color amarillo pálido y brillante, con una corona de espuma blanca, densa y persistente.",
-      "nariz": "Aromas limpios y frescos donde predominan las notas herbales y florales del lúpulo, acompañadas de un suave trasfondo de malta.",
-      "boca": "Entrada ligera y refrescante, con un amargor limpio y equilibrado que da paso a un final seco y muy fácil de beber."
+      "vista": "Color amarillo pálido, brillante y cristalino, coronado por una espuma blanca, densa y de buena retención.",
+      "nariz": "Aromas limpios y frescos donde predominan las notas herbales y florales de los lúpulos alemanes, acompañados por un sutil dulzor maltoso.",
+      "boca": "Cuerpo ligero a medio, con una carbonatación viva y un perfil refrescante. Destaca un amargor final limpio, seco y agradablemente persistente."
     },
     "maridaje": [
       "Pescados",
       "Aves",
-      "Ensaladas",
-      "Quesos"
+      "Ensaladas"
     ],
     "historia_origen": [
-      "WelfBräu es una marca de cerveza profundamente arraigada en la tradición cervecera alemana, rindiendo homenaje en su nombre a la histórica dinastía de los Güelfos (Welfen).",
-      "Esta variedad Premium Pils ha sido elaborada siguiendo los estrictos estándares de pureza alemanes (Reinheitsgebot), utilizando únicamente agua pura, malta y lúpulo seleccionado.",
-      "Diseñada para satisfacer a los amantes de las lagers clásicas, representa el equilibrio perfecto entre la tradición artesanal y la frescura que demanda el consumidor actual."
-    ],
-    "premios_logros": []
-  },
-  {
-    "codigo_escaner": [
-      "8413681021820",
-      "8413681300864",
-      "8413681301267"
-    ],
-    "foto_portada": "img/cervezas/alhambrareserva.webp",
-    "nombre": "Alhambra reserva 1925",
-    "alc": "6.4%",
-    "ibu": 25,
-    "ebc": 14,
-    "estilo": "Strong Lager",
-    "maltas_lupulos": "Maltas de cebada de alta calidad y lúpulos de amargor y aroma",
-    "anio": 1997,
-    "ciudad_pais": "Granada, España 🇪🇸",
-    "fabricante": "Cervezas Alhambra",
-    "beer_glass": "TULIPA",
-    "temperatura_servicio": "6° - 8°C",
-    "foto_servida": "",
-    "notas_cata": {
-      "vista": "Color ámbar dorado, brillante y translúcido, con una espuma densa y persistente de burbuja fina.",
-      "nariz": "Aromas intensos a grano tostado con notas de frutos secos y sutiles matices florales y herbales del lúpulo.",
-      "boca": "Entrada suave con un cuerpo notable, destacando un dulzor maltoso equilibrado con un amargor final agradable y seco."
-    },
-    "maridaje": [
-      "Carnes",
-      "Quesos",
-      "Embutidos",
-      "Arroces"
-    ],
-    "historia_origen": [
-      "Cervezas Alhambra fue fundada en Granada en 1925, inspirándose en la rica tradición y el arte nazarí de la ciudad para crear cervezas con personalidad propia.",
-      "Aunque el lanzamiento oficial de esta icónica reserva se produjo a finales de los años noventa, la receta rinde homenaje al año de fundación de la cervecera.",
-      "Su característica botella verde sin etiqueta, con el grabado en relieve inspirado en la arquitectura de la Alhambra, se ha convertido en un símbolo de diseño y calidad artesanal."
+      "WelfBräu es una marca de cerveza profundamente arraigada en la rica tradición cervecera alemana, destacando por su compromiso con la Ley de Pureza (Reinheitsgebot).",
+      "La variedad Premium Pils ha sido elaborada siguiendo los métodos clásicos de la escuela del norte de Alemania, utilizando ingredientes seleccionados para garantizar la máxima calidad y autenticidad.",
+      "Esta cerveza representa el equilibrio perfecto entre la tradición cervecera germana y la frescura demandada por los paladares actuales, siendo ideal para cualquier ocasión."
     ],
     "premios_logros": []
   }

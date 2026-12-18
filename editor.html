@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editor — Beersmeet</title>
+  <link rel="icon" type="image/png" href="img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Besley:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #efe5d1;
+      --surface: #f7f1e3;
+      --text: #2a1e17;
+      --muted: #6b5849;
+      --border: #d7c7ad;
+      --accent: #c59648;
+      --copper: #9b5122;
+      --dark: #1d1611;
+      --ok: #266b47;
+      --err: #a82828;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      padding: 0.9rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand img { height: 42px; width: auto; }
+    .brand h1 {
+      font-family: "Besley", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .brand span {
+      font-size: 0.75rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 1.25rem auto 2.5rem;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      flex: 1;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      box-shadow: 0 3px 10px rgba(42, 30, 23, 0.05);
+    }
+
+    .panel-title {
+      font-family: "Besley", Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    details summary {
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    details summary::-webkit-details-marker { display: none; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.62rem 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: #fffdf8;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--copper);
+    }
+
+    textarea { resize: vertical; min-height: 70px; line-height: 1.45; }
+
+    .input-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .input-row > input,
+    .input-row > select { flex: 1; min-width: 180px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.62rem 1rem;
+      border-radius: 9px;
+      border: 1.5px solid transparent;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, background-color 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--text); color: var(--bg); }
+    .btn-primary:hover:not(:disabled) { background: var(--copper); }
+    .btn-accent { background: var(--copper); color: #fff; }
+    .btn-accent:hover:not(:disabled) { opacity: 0.9; }
+    .btn-ai { background: #2c4a6e; color: #fff; }
+    .btn-ai:hover:not(:disabled) { background: #1e3552; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--text); }
+    .btn-danger { background: transparent; border-color: #d8a0a0; color: var(--err); }
+    .btn-danger:hover:not(:disabled) { background: var(--err); color: #fff; }
+
+    .status-bar {
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-bar.show { display: block; }
+    .status-bar.ok { background: #e3f3ea; color: var(--ok); border: 1px solid #a9d8be; }
+    .status-bar.err { background: #fae6e6; color: var(--err); border: 1px solid #e3b0b0; }
+    .status-bar.info { background: #ede3cf; color: var(--text); border: 1px solid var(--border); }
+
+    .photo-box {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .photo-preview {
+      height: 180px;
+      background: radial-gradient(circle at center, #3b2d22 0%, #1d1611 100%);
+      border-radius: 12px;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem;
+      overflow: hidden;
+    }
+
+    .photo-preview img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .photo-placeholder {
+      color: #b7a690;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .actions-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Modal escáner */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal.hidden { display: none; }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 14, 10, 0.72);
+    }
+
+    .modal-card {
+      position: relative;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 1.25rem;
+      width: 100%;
+      max-width: 430px;
+      z-index: 1;
+      text-align: center;
+      border: 1.5px solid var(--border);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.75rem;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    #scanner-reader {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      background: var(--dark);
+      margin-top: 0.75rem;
+    }
+
+    .conn-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: #e7dbc6;
+      color: var(--muted);
+    }
+
+    .conn-pill.connected {
+      background: #dff2e7;
+      color: var(--ok);
+    }
+
+    @media (max-width: 680px) {
+      .grid-2, .grid-3, .grid-4, .photo-box {
+        grid-template-columns: 1fr;
+      }
+      .photo-preview { height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="img/logo.png" alt="Beersmeet" onerror="this.style.display='none'" />
+        <h1>Beersmeet</h1>
+        <span>EDITOR</span>
+      </a>
+      <div class="header-actions">
+        <span id="conn-pill" class="conn-pill">Sin conectar</span>
+        <a href="index.html" class="btn btn-outline">Ver catálogo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="status-bar" class="status-bar"></div>
+
+    <!-- 1. Configuración GitHub y Gemini -->
+    <section class="panel">
+      <details id="config-details" open>
+        <summary class="panel-title">
+          <span>⚙️ Conexión con GitHub e IA (solo se guarda en este dispositivo)</span>
+          <span class="hint">Pulsa para plegar/desplegar</span>
+        </summary>
+        <div class="grid-2" style="margin-top: 0.75rem;">
+          <div class="field">
+            <label for="gh-owner">Usuario de GitHub</label>
+            <input type="text" id="gh-owner" placeholder="ej: robertoblacio" />
+          </div>
+          <div class="field">
+            <label for="gh-repo">Repositorio</label>
+            <input type="text" id="gh-repo" value="beersmeet" placeholder="beersmeet" />
+          </div>
+          <div class="field">
+            <label for="gh-branch">Rama</label>
+            <input type="text" id="gh-branch" value="main" placeholder="main" />
+          </div>
+          <div class="field">
+            <label for="gh-token">GitHub Personal Access Token</label>
+            <input type="password" id="gh-token" placeholder="github_pat_..." />
+          </div>
+          <div class="field full">
+            <label for="gemini-key">Gemini API Key (opcional, para autorrellenar con IA)</label>
+            <input type="password" id="gemini-key" placeholder="AIzaSy..." />
+            <span class="hint">Tus claves se guardan únicamente en el navegador (localStorage) y nunca se suben al repositorio.</span>
+          </div>
+        </div>
+        <div class="input-row" style="margin-top: 0.9rem;">
+          <button type="button" id="btn-conectar" class="btn btn-primary">Guardar claves y cargar catálogo</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- 2. Selector de cerveza existente o nueva + Escáner + IA -->
+    <section class="panel">
+      <div class="panel-title">
+        <span>🍺 Añadir o editar cerveza</span>
+      </div>
+      <div class="grid-2">
+        <div class="field full">
+          <label for="selector-cerveza">Editar cerveza existente o crear una nueva</label>
+          <div class="input-row">
+            <select id="selector-cerveza">
+              <option value="-1">➕ Nueva cerveza...</option>
+            </select>
+            <button type="button" id="btn-nueva" class="btn btn-outline">Limpiar formulario</button>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="codigo_escaner">Código de barras (EAN) — Consulta automática en Open Food Facts</label>
+          <div class="input-row">
+            <input type="text" id="codigo_escaner" placeholder="Ej: 8437019693497 (puedes separar varios con coma)" />
+            <button type="button" id="btn-escanear" class="btn btn-primary">📷 Escanear</button>
+            <button type="button" id="btn-off" class="btn btn-outline">🔍 Buscar en Open Food Facts</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Formulario principal -->
+    <form id="beer-form" class="panel" style="display: flex; flex-direction: column; gap: 1rem;">
+      <div class="panel-title" style="margin-bottom: 0;">
+        <span>📋 Datos de la cerveza</span>
+        <button type="button" id="btn-ia" class="btn btn-ai">✨ Autorrellenar con IA</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="nombre">Nombre de la cerveza *</label>
+          <input type="text" id="nombre" required placeholder="Ej: Alhambra Reserva 1925" />
+        </div>
+        <div class="field">
+          <label for="estilo">Estilo *</label>
+          <input type="text" id="estilo" required placeholder="Ej: Strong Lager, IPA, Pale Ale..." />
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="field">
+          <label for="alc">Grados (ALC)</label>
+          <input type="text" id="alc" placeholder="Ej: 6.4%" />
+        </div>
+        <div class="field">
+          <label for="ibu">Amargor (IBU)</label>
+          <input type="number" id="ibu" placeholder="Ej: 25" />
+        </div>
+        <div class="field">
+          <label for="ebc">Color (EBC)</label>
+          <input type="number" id="ebc" placeholder="Ej: 12" />
+        </div>
+        <div class="field">
+          <label for="anio">Año</label>
+          <input type="number" id="anio" placeholder="Ej: 1997" />
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="fabricante">Fabricante</label>
+          <input type="text" id="fabricante" placeholder="Ej: Cervezas Alhambra" />
+        </div>
+        <div class="field">
+          <label for="ciudad_pais">Ciudad, País (con bandera)</label>
+          <input type="text" id="ciudad_pais" placeholder="Ej: Granada, España 🇪🇸" />
+        </div>
+        <div class="field">
+          <label for="temperatura_servicio">Temperatura de servicio</label>
+          <input type="text" id="temperatura_servicio" placeholder="Ej: 4° - 6°C" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="maltas_lupulos">Maltas y lúpulos</label>
+          <input type="text" id="maltas_lupulos" placeholder="Ej: Malta de cebada, lúpulo Saaz..." />
+        </div>
+        <div class="field">
+          <label for="beer_glass">Vaso recomendado</label>
+          <select id="beer_glass">
+            <option value="">— Seleccionar —</option>
+            <option value="PILSNER">PILSNER</option>
+            <option value="PINTA">PINTA</option>
+            <option value="TULIPA">TULIPA</option>
+            <option value="CALIZ">CALIZ</option>
+            <option value="WEIZEN">WEIZEN</option>
+            <option value="TEKU">TEKU</option>
+            <option value="FLAUTA">FLAUTA</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Foto -->
+      <div class="field">
+        <label>Foto de portada (se sube automáticamente a img/cervezas/)</label>
+        <div class="photo-box">
+          <div class="photo-preview" id="photo-preview">
+            <span class="photo-placeholder">Sin foto seleccionada</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+            <input type="file" id="foto-file" accept="image/*" />
+            <div class="field">
+              <label for="foto_portada">Ruta en el repositorio</label>
+              <input type="text" id="foto_portada" placeholder="img/cervezas/nombre-cerveza.png" />
+            </div>
+            <span class="hint">Sube tu PNG o WebP recortado desde el PC o móvil. El nombre de archivo se genera automáticamente a partir del nombre de la cerveza.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notas de cata -->
+      <div class="grid-3">
+        <div class="field">
+          <label for="nota_vista">Vista</label>
+          <textarea id="nota_vista" placeholder="Color, brillo, espuma..."></textarea>
+        </div>
+        <div class="field">
+          <label for="nota_nariz">Nariz</label>
+          <textarea id="nota_nariz" placeholder="Aromas principales..."></textarea>
+        </div>
+        <div class="field">
+          <label for="nota_boca">Boca</label>
+          <textarea id="nota_boca" placeholder="Cuerpo, sabor, amargor, final..."></textarea>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="maridaje">Maridaje recomendado (separado por comas)</label>
+        <input type="text" id="maridaje" placeholder="Ej: Carnes, Quesos, Embutidos, Picante" />
+      </div>
+
+      <div class="field">
+        <label for="historia_origen">Historia y origen (un párrafo por línea)</label>
+        <textarea id="historia_origen" style="min-height: 110px;" placeholder="Escribe cada párrafo en una línea separada..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="premios_logros">Premios y logros (uno por línea; opcional: texto | img/premios/medalla.png)</label>
+        <textarea id="premios_logros" placeholder="Ej: World Beer Awards — Oro (2023)&#10;O con imagen: World Beer Awards — Oro (2023) | img/premios/wba-gold.png"></textarea>
+      </div>
+
+      <div class="actions-footer">
+        <button type="button" id="btn-eliminar" class="btn btn-danger" style="display: none;">Eliminar cerveza</button>
+        <div class="input-row" style="margin-left: auto;">
+          <button type="button" id="btn-descargar" class="btn btn-outline">Descargar cervezas.json</button>
+          <button type="submit" id="btn-guardar" class="btn btn-accent">💾 Guardar en GitHub</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <!-- Modal escáner -->
+  <div id="scanner-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="scanner-backdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="scanner-cerrar" aria-label="Cerrar">&times;</button>
+      <h3 style="font-family: 'Besley', Georgia, serif; font-size: 1.1rem;">Apunta al código de barras</h3>
+      <div id="scanner-reader"></div>
+      <p id="scanner-estado" class="hint" style="margin-top: 0.65rem;">Iniciando cámara...</p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script>
+    const STORAGE_KEY = "beersmeet_editor_cfg_v1";
+    let cervezas = [];
+    let jsonSha = null;
+    let editIndex = -1;
+    let pendingPhotoBase64 = null;
+    let pendingPhotoExt = "png";
+
+    const $ = (id) => document.getElementById(id);
+
+    function showStatus(msg, type = "info") {
+      const bar = $("status-bar");
+      bar.textContent = msg;
+      bar.className = `status-bar show ${type}`;
+      bar.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function slugify(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ""));
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    function getConfig() {
+      return {
+        owner: $("gh-owner").value.trim(),
+        repo: $("gh-repo").value.trim() || "beersmeet",
+        branch: $("gh-branch").value.trim() || "main",
+        token: $("gh-token").value.trim(),
+        geminiKey: $("gemini-key").value.trim()
+      };
+    }
+
+    function saveConfig() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(getConfig()));
+    }
+
+    function loadConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        if (saved.owner) $("gh-owner").value = saved.owner;
+        if (saved.repo) $("gh-repo").value = saved.repo;
+        if (saved.branch) $("gh-branch").value = saved.branch;
+        if (saved.token) $("gh-token").value = saved.token;
+        if (saved.geminiKey) $("gemini-key").value = saved.geminiKey;
+        return saved;
+      } catch {
+        return {};
+      }
+    }
+
+    async function ghFetch(path, options = {}) {
+      const cfg = getConfig();
+      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`;
+      const headers = {
+        Accept: "application/vnd.github+json",
+        ...(cfg.token ? { Authorization: `Bearer ${cfg.token}` } : {}),
+        ...(options.headers || {})
+      };
+      const res = await fetch(url, { ...options, headers });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || `Error GitHub (${res.status})`);
+      }
+      return res.json();
+    }
+
+    async function cargarCatalogoDesdeGitHub() {
+      const cfg = getConfig();
+      saveConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        showStatus("Rellena usuario, repositorio y token de GitHub para conectar.", "err");
+        return;
+      }
+
+      try {
+        showStatus("Conectando con GitHub y cargando cervezas.json...", "info");
+        const data = await ghFetch(`contents/cervezas.json?ref=${encodeURIComponent(cfg.branch)}`);
+        jsonSha = data.sha;
+        cervezas = JSON.parse(base64ToUtf8(data.content));
+        poblarSelector();
+        $("conn-pill").textContent = `Conectado (${cervezas.length})`;
+        $("conn-pill").classList.add("connected");
+        $("config-details").open = false;
+        showStatus(`Catálogo cargado: ${cervezas.length} cervezas listas.`, "ok");
+      } catch (err) {
+        $("conn-pill").textContent = "Error de conexión";
+        $("conn-pill").classList.remove("connected");
+        showStatus(`No se pudo cargar desde GitHub: ${err.message}`, "err");
+      }
+    }
+
+    function poblarSelector() {
+      const sel = $("selector-cerveza");
+      sel.innerHTML = `<option value="-1">➕ Nueva cerveza...</option>`;
+      cervezas.forEach((c, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${idx + 1}. ${c.nombre} (${c.estilo || "Sin estilo"})`;
+        sel.appendChild(opt);
+      });
+      sel.value = String(editIndex);
+    }
+
+    function limpiarFormulario() {
+      editIndex = -1;
+      pendingPhotoBase64 = null;
+      pendingPhotoExt = "png";
+      $("beer-form").reset();
+      $("codigo_escaner").value = "";
+      $("foto-file").value = "";
+      $("selector-cerveza").value = "-1";
+      $("btn-eliminar").style.display = "none";
+      $("photo-preview").innerHTML = `<span class="photo-placeholder">Sin foto seleccionada</span>`;
+    }
+
+    function cargarCervezaEnFormulario(idx) {
+      const c = cervezas[idx];
+      if (!c) return limpiarFormulario();
+      editIndex = idx;
+      pendingPhotoBase64 = null;
+      $("foto-file").value = "";
+      $("btn-eliminar").style.display = "inline-flex";
+
+      $("codigo_escaner").value = Array.isArray(c.codigo_escaner)
+        ? c.codigo_escaner.join(", ")
+        : (c.codigo_escaner || "");
+      $("nombre").value = c.nombre || "";
+      $("estilo").value = c.estilo || "";
+      $("alc").value = c.alc || "";
+      $("ibu").value = c.ibu ?? "";
+      $("ebc").value = c.ebc ?? "";
+      $("anio").value = c.anio ?? "";
+      $("fabricante").value = c.fabricante || "";
+      $("ciudad_pais").value = c.ciudad_pais || "";
+      $("temperatura_servicio").value = c.temperatura_servicio || "";
+      $("maltas_lupulos").value = c.maltas_lupulos || "";
+      $("beer_glass").value = (c.beer_glass || "").toUpperCase();
+      $("foto_portada").value = c.foto_portada || "";
+
+      if (c.foto_portada) {
+        $("photo-preview").innerHTML = `<img src="${c.foto_portada}" alt="${c.nombre}" onerror="this.parentElement.innerHTML='<span class=photo-placeholder>Vista previa no disponible localmente</span>'" />`;
+      } else {
+        $("photo-preview").innerHTML = `<span class="photo-placeholder">Sin foto</span>`;
+      }
+
+      $("nota_vista").value = c.notas_cata?.vista || "";
+      $("nota_nariz").value = c.notas_cata?.nariz || "";
+      $("nota_boca").value = c.notas_cata?.boca || "";
+      $("maridaje").value = Array.isArray(c.maridaje) ? c.maridaje.join(", ") : "";
+      $("historia_origen").value = Array.isArray(c.historia_origen) ? c.historia_origen.join("\n") : "";
+      $("premios_logros").value = Array.isArray(c.premios_logros)
+        ? c.premios_logros
+            .map((p) => (typeof p === "object" ? `${p.nombre} | ${p.imagen}` : p))
+            .join("\n")
+        : "";
+    }
+
+    function construirObjetoCerveza() {
+      const codigos = $("codigo_escaner").value
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const nombre = $("nombre").value.trim();
+      let rutaFoto = $("foto_portada").value.trim();
+      if (!rutaFoto && nombre) {
+        rutaFoto = `img/cervezas/${slugify(nombre)}.${pendingPhotoExt}`;
+      }
+
+      const alcRaw = $("alc").value.trim();
+      const alc = alcRaw && !alcRaw.endsWith("%") ? `${alcRaw}%` : alcRaw;
+
+      const premios = $("premios_logros").value
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line) => {
+          if (line.includes("|")) {
+            const [nom, img] = line.split("|").map((s) => s.trim());
+            return { nombre: nom, imagen: img };
+          }
+          return line;
+        });
+
+      return {
+        codigo_escaner: codigos,
+        foto_portada: rutaFoto,
+        nombre,
+        alc,
+        ibu: $("ibu").value !== "" ? Number($("ibu").value) : null,
+        ebc: $("ebc").value !== "" ? Number($("ebc").value) : null,
+        estilo: $("estilo").value.trim(),
+        maltas_lupulos: $("maltas_lupulos").value.trim(),
+        anio: $("anio").value !== "" ? Number($("anio").value) : null,
+        ciudad_pais: $("ciudad_pais").value.trim(),
+        fabricante: $("fabricante").value.trim(),
+        beer_glass: $("beer_glass").value,
+        temperatura_servicio: $("temperatura_servicio").value.trim(),
+        foto_servida: editIndex >= 0 ? (cervezas[editIndex].foto_servida || "") : "",
+        notas_cata: {
+          vista: $("nota_vista").value.trim(),
+          nariz: $("nota_nariz").value.trim(),
+          boca: $("nota_boca").value.trim()
+        },
+        maridaje: $("maridaje").value
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+        historia_origen: $("historia_origen").value
+          .split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean),
+        premios_logros: premios
+      };
+    }
+
+    async function subirArchivoGitHub(path, base64Content, commitMsg) {
+      const cfg = getConfig();
+      let existingSha = null;
+      try {
+        const existing = await ghFetch(`contents/${path}?ref=${encodeURIComponent(cfg.branch)}`);
+        existingSha = existing.sha;
+      } catch {
+        // El archivo no existe todavía
+      }
+
+      const body = {
+        message: commitMsg,
+        content: base64Content,
+        branch: cfg.branch,
+        ...(existingSha ? { sha: existingSha } : {})
+      };
+
+      return ghFetch(`contents/${path}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+    }
+
+    async function guardarEnGitHub(e) {
+      e.preventDefault();
+      const cfg = getConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        showStatus("Primero conecta tu cuenta de GitHub arriba.", "err");
+        return;
+      }
+
+      const btn = $("btn-guardar");
+      btn.disabled = true;
+      btn.textContent = "Guardando...";
+
+      try {
+        // Recargar SHA actual por si hubo cambios
+        if (!jsonSha) {
+          const current = await ghFetch(`contents/cervezas.json?ref=${encodeURIComponent(cfg.branch)}`);
+          jsonSha = current.sha;
+          if (!cervezas.length) cervezas = JSON.parse(base64ToUtf8(current.content));
+        }
+
+        const nueva = construirObjetoCerveza();
+
+        // 1. Si hay foto nueva seleccionada, subirla primero
+        if (pendingPhotoBase64 && nueva.foto_portada) {
+          showStatus(`Subiendo imagen ${nueva.foto_portada}...`, "info");
+          await subirArchivoGitHub(
+            nueva.foto_portada,
+            pendingPhotoBase64,
+            `Añadir foto: ${nueva.nombre}`
+          );
+        }
+
+        // 2. Actualizar array de cervezas
+        if (editIndex >= 0) {
+          cervezas[editIndex] = nueva;
+        } else {
+          cervezas.push(nueva);
+          editIndex = cervezas.length - 1;
+        }
+
+        // 3. Subir cervezas.json actualizado
+        showStatus("Actualizando cervezas.json en GitHub...", "info");
+        const jsonString = JSON.stringify(cervezas, null, 2) + "\n";
+        const res = await ghFetch("contents/cervezas.json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: `${editIndex >= 0 ? "Actualizar" : "Añadir"} cerveza: ${nueva.nombre}`,
+            content: utf8ToBase64(jsonString),
+            sha: jsonSha,
+            branch: cfg.branch
+          })
+        });
+
+        jsonSha = res.content.sha;
+        pendingPhotoBase64 = null;
+        poblarSelector();
+        $("conn-pill").textContent = `Conectado (${cervezas.length})`;
+        showStatus(`¡"${nueva.nombre}" guardada en GitHub! GitHub Pages se actualizará en 1-2 minutos.`, "ok");
+      } catch (err) {
+        showStatus(`Error al guardar en GitHub: ${err.message}`, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Guardar en GitHub";
+      }
+    }
+
+    async function eliminarCervezaActual() {
+      if (editIndex < 0) return;
+      const nombre = cervezas[editIndex].nombre;
+      if (!confirm(`¿Seguro que quieres eliminar "${nombre}" del catálogo?`)) return;
+
+      try {
+        const cfg = getConfig();
+        cervezas.splice(editIndex, 1);
+        const jsonString = JSON.stringify(cervezas, null, 2) + "\n";
+        const res = await ghFetch("contents/cervezas.json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: `Eliminar cerveza: ${nombre}`,
+            content: utf8ToBase64(jsonString),
+            sha: jsonSha,
+            branch: cfg.branch
+          })
+        });
+        jsonSha = res.content.sha;
+        limpiarFormulario();
+        poblarSelector();
+        $("conn-pill").textContent = `Conectado (${cervezas.length})`;
+        showStatus(`"${nombre}" eliminada del catálogo.`, "ok");
+      } catch (err) {
+        showStatus(`Error al eliminar: ${err.message}`, "err");
+      }
+    }
+
+    /* Open Food Facts por código de barras */
+    async function buscarEnOpenFoodFacts(codigoForzado) {
+      const raw = (codigoForzado || $("codigo_escaner").value).split(",")[0].trim();
+      if (!raw) {
+        showStatus("Escribe o escanea un código de barras primero.", "err");
+        return;
+      }
+
+      // Comprobar si ya existe en el catálogo
+      const existenteIdx = cervezas.findIndex((c) => {
+        const list = Array.isArray(c.codigo_escaner) ? c.codigo_escaner : [c.codigo_escaner];
+        return list.map(String).includes(raw);
+      });
+
+      if (existenteIdx >= 0) {
+        cargarCervezaEnFormulario(existenteIdx);
+        $("selector-cerveza").value = String(existenteIdx);
+        showStatus(`Esta cerveza ya existe en tu catálogo: "${cervezas[existenteIdx].nombre}". Cargada para editar.`, "info");
+        return;
+      }
+
+      try {
+        showStatus(`Buscando código ${raw} en Open Food Facts...`, "info");
+        const res = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(raw)}.json`);
+        const data = await res.json();
+
+        if (data.status !== 1 || !data.product) {
+          showStatus(`Código ${raw} no encontrado en Open Food Facts. Escribe el nombre y usa "Autorrellenar con IA".`, "info");
+          return;
+        }
+
+        const p = data.product;
+        const nombre = p.product_name_es || p.product_name || "";
+        const marca = (p.brands || "").split(",")[0].trim();
+        const alcNum = p.nutriments?.alcohol_value ?? p.nutriments?.alcohol;
+        const pais = (p.countries || "").split(",")[0].trim();
+
+        if (nombre && !$("nombre").value) $("nombre").value = nombre;
+        if (marca && !$("fabricante").value) $("fabricante").value = marca;
+        if (alcNum != null && !$("alc").value) $("alc").value = `${alcNum}%`;
+        if (pais && !$("ciudad_pais").value) $("ciudad_pais").value = pais;
+        if (nombre && !$("foto_portada").value) {
+          $("foto_portada").value = `img/cervezas/${slugify(nombre)}.${pendingPhotoExt}`;
+        }
+
+        showStatus(
+          `Encontrado en Open Food Facts: "${nombre || marca}". Pulsa "✨ Autorrellenar con IA" para completar notas de cata, maridaje e historia.`,
+          "ok"
+        );
+      } catch (err) {
+        showStatus(`Error consultando Open Food Facts: ${err.message}`, "err");
+      }
+    }
+
+    /* Autorrellenar con Gemini */
+    async function autorrellenarConIA() {
+      const cfg = getConfig();
+      saveConfig();
+      const nombre = $("nombre").value.trim();
+
+      if (!cfg.geminiKey) {
+        showStatus("Introduce tu Gemini API Key en la sección de Configuración para usar la IA.", "err");
+        $("config-details").open = true;
+        return;
+      }
+      if (!nombre) {
+        showStatus("Escribe al menos el nombre de la cerveza para que la IA busque sus datos.", "err");
+        return;
+      }
+
+      const btn = $("btn-ia");
+      btn.disabled = true;
+      btn.textContent = "Consultando IA...";
+
+      const contextoExtra = [
+        $("fabricante").value ? `Fabricante: ${$("fabricante").value}` : "",
+        $("alc").value ? `Alcohol: ${$("alc").value}` : "",
+        $("ciudad_pais").value ? `Origen: ${$("ciudad_pais").value}` : ""
+      ].filter(Boolean).join(". ");
+
+      const prompt = `Eres un sumiller experto en cervezas. Devuelve ÚNICAMENTE un objeto JSON válido en español con la ficha técnica de la cerveza "${nombre}". ${contextoExtra}
+Estructura exacta requerida:
+{
+  "estilo": "string breve (ej: Pale Ale, Lager, IPA, Witbier)",
+  "alc": "string con porcentaje (ej: 5.4%)",
+  "ibu": numero entero aproximado o null,
+  "ebc": numero entero aproximado o null,
+  "maltas_lupulos": "string breve con maltas y lúpulos",
+  "anio": numero entero de creación o null,
+  "ciudad_pais": "Ciudad, País + emoji bandera (ej: Madrid, España 🇪🇸)",
+  "fabricante": "nombre de la cervecera",
+  "beer_glass": "uno de: PILSNER, PINTA, TULIPA, CALIZ, WEIZEN, TEKU, FLAUTA",
+  "temperatura_servicio": "ej: 4° - 6°C",
+  "notas_cata": {
+    "vista": "1-2 frases concisas",
+    "nariz": "1-2 frases concisas",
+    "boca": "1-2 frases concisas"
+  },
+  "maridaje": ["3 o 4 elementos cortos de esta lista si encajan: Carnes, Aves, Pescados, Mariscos, Quesos, Embutidos, Pastas, Arroces, Ensaladas, Frutas, Postres, Picante"],
+  "historia_origen": ["párrafo 1", "párrafo 2", "párrafo 3"]
+}`;
+
+      try {
+        showStatus(`Consultando a Gemini sobre "${nombre}"...`, "info");
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+
+        if (!res.ok) {
+          const e = await res.json().catch(() => ({}));
+          throw new Error(e.error?.message || `HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const ficha = JSON.parse(rawText);
+
+        const fillIfEmpty = (id, val) => {
+          if (val !== null && val !== undefined && val !== "" && !$(id).value.trim()) {
+            $(id).value = val;
+          }
+        };
+
+        fillIfEmpty("estilo", ficha.estilo);
+        fillIfEmpty("alc", ficha.alc);
+        fillIfEmpty("ibu", ficha.ibu);
+        fillIfEmpty("ebc", ficha.ebc);
+        fillIfEmpty("maltas_lupulos", ficha.maltas_lupulos);
+        fillIfEmpty("anio", ficha.anio);
+        fillIfEmpty("ciudad_pais", ficha.ciudad_pais);
+        fillIfEmpty("fabricante", ficha.fabricante);
+        fillIfEmpty("temperatura_servicio", ficha.temperatura_servicio);
+        if (ficha.beer_glass && !$("beer_glass").value) {
+          $("beer_glass").value = ficha.beer_glass.toUpperCase();
+        }
+        fillIfEmpty("nota_vista", ficha.notas_cata?.vista);
+        fillIfEmpty("nota_nariz", ficha.notas_cata?.nariz);
+        fillIfEmpty("nota_boca", ficha.notas_cata?.boca);
+        if (Array.isArray(ficha.maridaje) && !$("maridaje").value.trim()) {
+          $("maridaje").value = ficha.maridaje.join(", ");
+        }
+        if (Array.isArray(ficha.historia_origen) && !$("historia_origen").value.trim()) {
+          $("historia_origen").value = ficha.historia_origen.join("\n");
+        }
+        if (!$("foto_portada").value.trim()) {
+          $("foto_portada").value = `img/cervezas/${slugify(nombre)}.${pendingPhotoExt}`;
+        }
+
+        showStatus(`Ficha de "${nombre}" rellenada con IA. Revísala, adjunta la foto y pulsa Guardar en GitHub.`, "ok");
+      } catch (err) {
+        showStatus(`Error con la IA: ${err.message}`, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Autorrellenar con IA";
+      }
+    }
+
+    /* Foto local -> Base64 */
+    $("foto-file").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      const extMatch = file.name.split(".").pop()?.toLowerCase();
+      pendingPhotoExt = ["png", "webp", "jpg", "jpeg"].includes(extMatch) ? extMatch : "png";
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        pendingPhotoBase64 = dataUrl.split(",")[1];
+        $("photo-preview").innerHTML = `<img src="${dataUrl}" alt="Vista previa" />`;
+
+        const slug = slugify($("nombre").value) || slugify(file.name.replace(/\.[^.]+$/, ""));
+        if (slug) {
+          $("foto_portada").value = `img/cervezas/${slug}.${pendingPhotoExt}`;
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    $("nombre").addEventListener("blur", () => {
+      const nombre = $("nombre").value.trim();
+      if (nombre && !$("foto_portada").value.trim()) {
+        $("foto_portada").value = `img/cervezas/${slugify(nombre)}.${pendingPhotoExt}`;
+      }
+    });
+
+    /* Descarga local de respaldo */
+    $("btn-descargar").addEventListener("click", () => {
+      const copia = [...cervezas];
+      if ($("nombre").value.trim()) {
+        const obj = construirObjetoCerveza();
+        if (editIndex >= 0) copia[editIndex] = obj;
+        else copia.push(obj);
+      }
+      const blob = new Blob([JSON.stringify(copia, null, 2) + "\n"], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "cervezas.json";
+      a.click();
+    });
+
+    /* Escáner de cámara */
+    let html5QrCode = null;
+    let escaneando = false;
+
+    async function abrirEscaner() {
+      $("scanner-modal").classList.remove("hidden");
+      $("scanner-estado").textContent = "Iniciando cámara...";
+      try {
+        if (!html5QrCode) {
+          html5QrCode = new Html5Qrcode("scanner-reader", {
+            formatsToSupport: [
+              Html5QrcodeSupportedFormats.EAN_13,
+              Html5QrcodeSupportedFormats.EAN_8,
+              Html5QrcodeSupportedFormats.UPC_A,
+              Html5QrcodeSupportedFormats.UPC_E,
+              Html5QrcodeSupportedFormats.CODE_128
+            ],
+            verbose: false
+          });
+        }
+        await html5QrCode.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 250, height: 130 } },
+          (codigo) => {
+            if (navigator.vibrate) navigator.vibrate(100);
+            cerrarEscaner();
+            const clean = codigo.trim();
+            $("codigo_escaner").value = clean;
+            buscarEnOpenFoodFacts(clean);
+          },
+          () => {}
+        );
+        escaneando = true;
+        $("scanner-estado").textContent = "Coloca el código de barras dentro del recuadro";
+      } catch {
+        $("scanner-estado").textContent = "No se pudo abrir la cámara. Comprueba los permisos y HTTPS.";
+      }
+    }
+
+    async function cerrarEscaner() {
+      if (html5QrCode && escaneando) {
+        try { await html5QrCode.stop(); } catch {}
+        escaneando = false;
+      }
+      $("scanner-modal").classList.add("hidden");
+    }
+
+    /* Eventos */
+    $("btn-conectar").addEventListener("click", cargarCatalogoDesdeGitHub);
+    $("selector-cerveza").addEventListener("change", (e) => {
+      const idx = Number(e.target.value);
+      if (idx >= 0) cargarCervezaEnFormulario(idx);
+      else limpiarFormulario();
+    });
+    $("btn-nueva").addEventListener("click", limpiarFormulario);
+    $("btn-off").addEventListener("click", () => buscarEnOpenFoodFacts());
+    $("btn-ia").addEventListener("click", autorrellenarConIA);
+    $("beer-form").addEventListener("submit", guardarEnGitHub);
+    $("btn-eliminar").addEventListener("click", eliminarCervezaActual);
+    $("btn-escanear").addEventListener("click", abrirEscaner);
+    $("scanner-cerrar").addEventListener("click", cerrarEscaner);
+    $("scanner-backdrop").addEventListener("click", cerrarEscaner);
+
+    /* Arranque automático si ya hay claves guardadas */
+    const saved = loadConfig();
+    if (saved.owner && saved.token) {
+      cargarCatalogoDesdeGitHub();
+    } else {
+      // Carga de solo lectura local para poder ver el listado incluso antes de conectar
+      fetch(`cervezas.json?v=${Date.now()}`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : []))
+        .then((data) => {
+          if (Array.isArray(data) && data.length) {
+            cervezas = data;
+            poblarSelector();
+          }
+        })
+        .catch(() => {});
+    }
+  </script>
+</body>
+</html>

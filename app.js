@@ -278,18 +278,29 @@ function abrirModal(c) {
       </ul>
     </div>
 
-    ${
+   ${
       tienePremios
         ? `
       <div class="section-block">
         <h3>Logros</h3>
-        <ul class="awards-list">
-          ${c.premios_logros.map((p) => `<li>${p}</li>`).join("")}
-        </ul>
+        <div class="awards-grid">
+          ${c.premios_logros
+            .map((p) => {
+              if (typeof p === "object" && p.imagen) {
+                return `
+                  <div class="award-badge" title="${p.nombre}">
+                    <img src="${p.imagen}" alt="${p.nombre}" loading="lazy" />
+                    <span>${p.nombre}</span>
+                  </div>`;
+              }
+              const texto = typeof p === "object" ? p.nombre : p;
+              return `<span class="chip award-text">🏆 ${texto}</span>`;
+            })
+            .join("")}
+        </div>
       </div>`
         : ""
     }
-
     
   `;
 

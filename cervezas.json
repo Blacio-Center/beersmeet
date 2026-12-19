@@ -36,9 +36,11 @@
   },
   {
     "codigo_escaner": [
-      "8714800047494"
+      "8714800047494",
+      "8714800004114",
+      "8714800047548"
     ],
-    "foto_portada": "img/cervezas/86original.webp",
+    "foto_portada": "img/cervezas/8-6-original-intense-blond.webp",
     "nombre": "8.6 Original Intense Blond",
     "alc": "8.6%",
     "ibu": 18,
@@ -70,13 +72,15 @@
       "Se adoptó el lobo como símbolo para representar la independencia y la fuerza, alejándose de la imagen clásica de las cervezas de abadía."
     ],
     "premios_logros": [
-      "Country Winner (2020, 2023, 2024)",
-      "World Beer Cup — Oro (2020, 2022, 2024)"
+     { "nombre": "Country Winner (2020, 2023, 2024)", "imagen": "img/premios/country.png" },
+      { "nombre": "World Beer Cup — Oro (2020, 2022, 2024)", "imagen": "img/premios/cup.png" }
     ]
   },
   {
     "codigo_escaner": [
-      "8437019693497"
+      "8437019693497",
+      "5010038486009",
+      "8437025695003"
     ],
     "foto_portada": "img/cervezas/madri-excepcional.png",
     "nombre": "Madrí Excepcional",
@@ -107,8 +111,8 @@
       "Aunque su identidad es 100% madrileña, se lanzó primero en el Reino Unido e Irlanda."
     ],
     "premios_logros": [
-      "Country Winner (2023)",
-      "World Beer Awards — Oro (2023)"
+     { "nombre": "Country Winner (2023)", "imagen": "img/premios/country.png" },
+      { "nombre": "World Beer Awards — Oro (2023)", "imagen": "img/premios/world-beer.png" }
     ]
   },
   {
@@ -146,9 +150,9 @@
       "Protagonizó la cata de cerveza más grande del mundo en 2022 con 1.243 personas, obteniendo el Récord Guinness."
     ],
     "premios_logros": [
-      "World Beer Awards — Oro (2022)",
-      "World Beer Challenge — Oro (2019, 2021, 2023, 2024)",
-      "World Best Can (2021)"
+    { "nombre": "World Beer Awards — Oro (2022)", "imagen": "img/premios/world-beer.png" },
+      { "nombre": "World Beer Challenge — Oro (2019, 2021, 2023, 2024)", "imagen": "img/premios/beer-challengue.png" },
+      { "nombre": "World Best Can (2021)", "imagen": "img/premios/best-can.png" }
     ]
   },
   {
@@ -253,8 +257,9 @@
       "Empezó como una edición limitada para El Corte Inglés y hoy es la cerveza de otoño más famosa de España."
     ],
     "premios_logros": [
-      "World Beer Challenge — Plata (2022)",
-      "Concours International de Lyon — Oro (2022)"
+     { "nombre": "World Beer Challenge — Plata (2022)", "imagen": "img/premios/beer-challengue.png" },
+      { "nombre": "Concours International de Lyon — Oro (2022)", "imagen": "img/premios/lyon.png" }
+      
     ]
   },
   {
@@ -290,8 +295,8 @@
       "Es una cerveza sin gluten (apta para celíacos) y no está filtrada ni pasteurizada."
     ],
     "premios_logros": [
-      "International Taste Awards de Dubái — Plata (2022)",
-      "SIAL Innovation Award — Premio a la Innovación (2022)"
+     { "nombre": "International Taste Awards de Dubái — Plata (2022)", "imagen": "img/premios/dubai.png" },
+      { "nombre": "SIAL Innovation Award — Premio a la Innovación (2022)", "imagen": "img/premios/sial.png" }
     ]
   },
   {
@@ -431,7 +436,7 @@
       "El estilo Märzen nació en Baviera, Alemania: debido a un decreto de 1553 que prohibía fabricar cerveza en verano, se elaboraba una última tanda con más alcohol en marzo (März) y se guardaba en cuevas heladas hasta el otoño, convirtiéndose en la cerveza oficial del Oktoberfest."
     ],
     "premios_logros": [
-      "World Beer Awards — Bronce (2021)"
+     { "nombre": "World Beer Awards — Bronce (2021)", "imagen": "img/premios/world-beer.png" }
     ]
   },
   {
@@ -536,8 +541,8 @@
       "Su receta incorpora azúcar de caña orgánico y es pionera en combinar artesanía, ingredientes ecológicos y Comercio Justo."
     ],
     "premios_logros": [
-      "Concours International de Lyon — Oro (2024)",
-      "Barcelona Beer Challenge — Plata (2020)"
+   { "nombre":   "Concours International de Lyon — Oro (2024)", "imagen": "img/premios/lyon.png" },
+      { "nombre": "Barcelona Beer Challenge — Plata (2020)", "imagen": "img/premios/barcelona.png" }
     ]
   },
   {
@@ -609,7 +614,7 @@
       "Los 3 fundadores adoptaron esta imagen \"gamberra\" y descarada para representar la creatividad y la libertad de la escena cervecera de la ciudad."
     ],
     "premios_logros": [
-      "Barcelona Beer Challenge — Oro (2016)"
+    { "nombre":  "Barcelona Beer Challenge — Oro (2016)", "imagen": "img/premios/barcelona.png" }
     ]
   },
   {
@@ -646,8 +651,8 @@
       "Nació como la gran rival de Guinness, representando el orgullo del sur de Irlanda (Cork) frente a la capital (Dublín)."
     ],
     "premios_logros": [
-      "Monde Selection Gold Award — Oro (2008)",
-      "Brewers and Allied Trades Exhibition — Oro (1895)"
+     { "nombre": "Monde Selection Gold Award — Oro (2008)", "imagen": "img/premios/monde.png" },
+      { "nombre": "Brewers and Allied Trades Exhibition — Oro (1892, 1895)", "imagen": "img/premios/brewers.png" }
     ]
   },
   {
@@ -683,7 +688,7 @@
       "Bruce Dickinson, vocalista de la banda y gran aficionado a las cervezas tradicionales, participó personalmente en el desarrollo de la receta junto al maestro cervecero Martyn Weeks."
     ],
     "premios_logros": [
-      "International Beer Challenge — Oro (2021)"
+       { "nombre": "International Beer Challenge — Oro (2021)", "imagen": "img/premios/beer-challengue.png" }
     ]
   },
   {
@@ -781,10 +786,9 @@
       "La compañía lanzó su primera cerveza bajo la marca Kirin, nombre de una criatura mitológica que simboliza buena suerte."
     ],
     "premios_logros": [
-      "World Beer Awards — Oro (2022)",
-      "World Beer Awards — Oro (2025)",
-      "International Brewing Awards — Oro (2024)",
-      "Country Winner (2022)"
+      { "nombre": "World Beer Awards — Oro (2022, 2025)", "imagen": "img/premios/world-beer.png" },
+      { "nombre": "International Brewing Awards — Oro (2024)", "imagen": "img/premios/internacional.png" },
+      { "nombre": "Country Winner (2022)", "imagen": "img/premios/country.png" }
     ]
   },
   {
@@ -894,10 +898,9 @@
       "Durante la ocupación japonesa de Singapur (1942-1945) la fábrica no cerró debido a su enorme popularidad. Con los años Heineken absorbió la división (hoy Heineken Asia Pacific)."
     ],
     "premios_logros": [
-      "World Beer Awards — Oro (2025)",
-      "World Beer Cup — Oro (2004)",
-      "International-Style Lager — Oro (2010)",
-      "International Brewing Awards — Oro (1998)"
+      { "nombre": "World Beer Awards — Oro (2025)", "imagen": "img/premios/world-beer.png" },
+      { "nombre": "World Beer Cup — Oro (2004, 2010)", "imagen": "img/premios/cup.png" },
+      { "nombre": "International Brewing Awards — Oro (1998)", "imagen": "img/premios/internacional.png" }
     ]
   },
   {
@@ -967,10 +970,9 @@
       "En 2026 dio un paso radical al eliminar toda producción alcohólica para convertirse en la primera cervecera española 100% sin alcohol, sin gluten y baja en calorías."
     ],
     "premios_logros": [
-      "World Beer Challenge — Plata (2018)",
-      "Certamen Cerveza Artesana — Oro (2024)",
-      "World Beer Challenge — Plata (2016)",
-      "Brewsky Awards — Oro (2021)"
+     { "nombre": "World Beer Challenge — Plata (2016, 2018)", "imagen": "img/premios/beer-challengue.png" },
+      { "nombre": "Certamen Cerveza Artesana — Oro (2024)", "imagen": "img/premios/lupulo.png" },
+      { "nombre": "Brewsky Awards — Oro (2021)", "imagen": "img/premios/bresky.png" }
     ]
   },
   {
@@ -1007,8 +1009,8 @@
       "En 1928 el Grupo Bemberg compra la empresa y nace Cervecería Paraguaya S.A. (Cervepar). En 1995 la producción se traslada a su megaplanta actual en Ypané."
     ],
     "premios_logros": [
-      "Monde Selection — Oro (2022)",
-      "World Beer Cup — Plata (2006)"
+     { "nombre": "Monde Selection — Oro (2022)", "imagen": "img/premios/monde.png" },
+      { "nombre": "World Beer Cup — Plata (2006)", "imagen": "img/premios/cup.png" }
     ]
   },
   {
@@ -1117,7 +1119,7 @@
     "codigo_escaner": [
       "8052211630073"
     ],
-    "foto_portada": "img/cervezas/welf.webp",
+    "foto_portada": "img/cervezas/welfbrau-premium-pils.webp",
     "nombre": "WelfBräu Premium Pils",
     "alc": "4.9%",
     "ibu": 25,
@@ -1131,19 +1133,57 @@
     "temperatura_servicio": "4° - 6°C",
     "foto_servida": "",
     "notas_cata": {
-      "vista": "Color amarillo pálido, brillante y cristalino, coronado por una espuma blanca, densa y de buena retención.",
-      "nariz": "Aromas limpios y frescos donde predominan las notas herbales y florales de los lúpulos alemanes, acompañados por un sutil dulzor maltoso.",
-      "boca": "Cuerpo ligero a medio, con una carbonatación viva y un perfil refrescante. Destaca un amargor final limpio, seco y agradablemente persistente."
+      "vista": "Color amarillo pálido y brillante, con una corona de espuma blanca, densa y persistente.",
+      "nariz": "Aromas limpios y frescos donde predominan las notas herbales y florales del lúpulo, acompañadas de un suave trasfondo de malta.",
+      "boca": "Entrada ligera y refrescante, con un amargor limpio y equilibrado que da paso a un final seco y muy fácil de beber."
     },
     "maridaje": [
       "Pescados",
       "Aves",
-      "Ensaladas"
+      "Ensaladas",
+      "Quesos"
     ],
     "historia_origen": [
-      "WelfBräu es una marca de cerveza profundamente arraigada en la rica tradición cervecera alemana, destacando por su compromiso con la Ley de Pureza (Reinheitsgebot).",
-      "La variedad Premium Pils ha sido elaborada siguiendo los métodos clásicos de la escuela del norte de Alemania, utilizando ingredientes seleccionados para garantizar la máxima calidad y autenticidad.",
-      "Esta cerveza representa el equilibrio perfecto entre la tradición cervecera germana y la frescura demandada por los paladares actuales, siendo ideal para cualquier ocasión."
+      "WelfBräu es una marca de cerveza profundamente arraigada en la tradición cervecera alemana, rindiendo homenaje en su nombre a la histórica dinastía de los Güelfos (Welfen).",
+      "Esta variedad Premium Pils ha sido elaborada siguiendo los estrictos estándares de pureza alemanes (Reinheitsgebot), utilizando únicamente agua pura, malta y lúpulo seleccionado.",
+      "Diseñada para satisfacer a los amantes de las lagers clásicas, representa el equilibrio perfecto entre la tradición artesanal y la frescura que demanda el consumidor actual."
+    ],
+    "premios_logros": []
+  },
+  {
+    "codigo_escaner": [
+      "8413681021820",
+      "8413681300864",
+      "8413681301267"
+    ],
+    "foto_portada": "img/cervezas/alhambrareserva.webp",
+    "nombre": "Alhambra reserva 1925",
+    "alc": "6.4%",
+    "ibu": 25,
+    "ebc": 14,
+    "estilo": "Strong Lager",
+    "maltas_lupulos": "Maltas de cebada de alta calidad y lúpulos de amargor y aroma",
+    "anio": 1997,
+    "ciudad_pais": "Granada, España 🇪🇸",
+    "fabricante": "Cervezas Alhambra",
+    "beer_glass": "TULIPA",
+    "temperatura_servicio": "6° - 8°C",
+    "foto_servida": "",
+    "notas_cata": {
+      "vista": "Color ámbar dorado, brillante y translúcido, con una espuma densa y persistente de burbuja fina.",
+      "nariz": "Aromas intensos a grano tostado con notas de frutos secos y sutiles matices florales y herbales del lúpulo.",
+      "boca": "Entrada suave con un cuerpo notable, destacando un dulzor maltoso equilibrado con un amargor final agradable y seco."
+    },
+    "maridaje": [
+      "Carnes",
+      "Quesos",
+      "Embutidos",
+      "Arroces"
+    ],
+    "historia_origen": [
+      "Cervezas Alhambra fue fundada en Granada en 1925, inspirándose en la rica tradición y el arte nazarí de la ciudad para crear cervezas con personalidad propia.",
+      "Aunque el lanzamiento oficial de esta icónica reserva se produjo a finales de los años noventa, la receta rinde homenaje al año de fundación de la cervecera.",
+      "Su característica botella verde sin etiqueta, con el grabado en relieve inspirado en la arquitectura de la Alhambra, se ha convertido en un símbolo de diseño y calidad artesanal."
     ],
     "premios_logros": []
   }

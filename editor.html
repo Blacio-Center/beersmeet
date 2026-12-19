@@ -544,9 +544,32 @@
         <textarea id="historia_origen" style="min-height: 110px;" placeholder="Escribe cada párrafo en una línea separada..."></textarea>
       </div>
 
-      <div class="field">
-        <label for="premios_logros">Premios y logros (uno por línea; opcional: texto | img/premios/medalla.png)</label>
-        <textarea id="premios_logros" placeholder="Ej: World Beer Awards — Oro (2023)&#10;O con imagen: World Beer Awards — Oro (2023) | img/premios/wba-gold.png"></textarea>
+     <div class="field">
+        <label for="premios_logros">Premios y logros</label>
+        <div class="input-row" style="margin-bottom: 0.45rem;">
+          <select id="premio-medalla">
+            <option value="">🏆 Elegir medalla oficial...</option>
+            <option value="Barcelona Beer Challenge|img/premios/barcelona.png">Barcelona Beer Challenge</option>
+            <option value="International Beer Challenge|img/premios/beer-challengue.png">International Beer Challenge</option>
+            <option value="World's Best Can|img/premios/best-can.png">World's Best Can</option>
+            <option value="Brewski Awards|img/premios/bresky.png">Brewski Awards</option>
+            <option value="Brewers and Allied Trades Exhibition|img/premios/brewers.png">Brewers Exhibition</option>
+            <option value="Brussels Beer Challenge|img/premios/brusels.png">Brussels Beer Challenge</option>
+            <option value="Country Winner|img/premios/country.png">Country Winner</option>
+            <option value="World Beer Cup|img/premios/cup.png">World Beer Cup</option>
+            <option value="Dubai International Taste Awards|img/premios/dubai.png">Dubai International Taste Awards</option>
+            <option value="European Beer Star|img/premios/europa.png">European Beer Star</option>
+            <option value="International Brewing Awards|img/premios/internacional.png">International Brewing Awards</option>
+            <option value="Certamen Cerveza Artesana|img/premios/lupulo.png">Certamen Cerveza Artesana</option>
+            <option value="Concours International de Lyon|img/premios/lyon.png">Concours International de Lyon</option>
+            <option value="Monde Selection|img/premios/monde.png">Monde Selection</option>
+            <option value="SIAL Innovation Award|img/premios/sial.png">SIAL Innovation Award</option>
+            <option value="World Beer Awards|img/premios/world-beer.png">World Beer Awards</option>
+          </select>
+          <input type="text" id="premio-detalle" placeholder="Ej: Oro (2025)" style="max-width: 170px;" />
+          <button type="button" id="btn-add-premio" class="btn btn-outline">➕ Añadir</button>
+        </div>
+        <textarea id="premios_logros" placeholder="Los premios añadidos aparecerán aquí (uno por línea)..."></textarea>
       </div>
 
       <div class="actions-footer">
@@ -1179,6 +1202,19 @@ Estructura exacta requerida:
     }
 
     /* Eventos */
+    $("btn-add-premio").addEventListener("click", () => {
+      const val = $("premio-medalla").value;
+      if (!val) return;
+      const [nombre, ruta] = val.split("|");
+      const detalle = $("premio-detalle").value.trim();
+      const linea = detalle ? `${nombre} — ${detalle} | ${ruta}` : `${nombre} | ${ruta}`;
+
+      const actual = $("premios_logros").value.trim();
+      $("premios_logros").value = actual ? `${actual}\n${linea}` : linea;
+
+      $("premio-medalla").value = "";
+      $("premio-detalle").value = "";
+    });
     $("btn-conectar").addEventListener("click", cargarCatalogoDesdeGitHub);
     $("selector-cerveza").addEventListener("change", (e) => {
       const idx = Number(e.target.value);

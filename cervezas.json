@@ -1147,5 +1147,38 @@
       "Diseñada para satisfacer a los amantes de las lagers clásicas, representa el equilibrio perfecto entre la tradición artesanal y la frescura que demanda el consumidor actual."
     ],
     "premios_logros": []
+  },
+  {
+    "codigo_escaner": [],
+    "foto_portada": "img/cervezas/alhambrareserva.webp",
+    "nombre": "Alhambra reserva 1925",
+    "alc": "6.4%",
+    "ibu": 25,
+    "ebc": 14,
+    "estilo": "Strong Lager",
+    "maltas_lupulos": "Maltas de cebada de alta calidad y lúpulos de amargor y aroma",
+    "anio": 1997,
+    "ciudad_pais": "Granada, España 🇪🇸",
+    "fabricante": "Cervezas Alhambra",
+    "beer_glass": "TULIPA",
+    "temperatura_servicio": "6° - 8°C",
+    "foto_servida": "",
+    "notas_cata": {
+      "vista": "Color ámbar dorado, brillante y translúcido, con una espuma densa y persistente de burbuja fina.",
+      "nariz": "Aromas intensos a grano tostado con notas de frutos secos y sutiles matices florales y herbales del lúpulo.",
+      "boca": "Entrada suave con un cuerpo notable, destacando un dulzor maltoso equilibrado con un amargor final agradable y seco."
+    },
+    "maridaje": [
+      "Carnes",
+      "Quesos",
+      "Embutidos",
+      "Arroces"
+    ],
+    "historia_origen": [
+      "Cervezas Alhambra fue fundada en Granada en 1925, inspirándose en la rica tradición y el arte nazarí de la ciudad para crear cervezas con personalidad propia.",
+      "Aunque el lanzamiento oficial de esta icónica reserva se produjo a finales de los años noventa, la receta rinde homenaje al año de fundación de la cervecera.",
+      "Su característica botella verde sin etiqueta, con el grabado en relieve inspirado en la arquitectura de la Alhambra, se ha convertido en un símbolo de diseño y calidad artesanal."
+    ],
+    "premios_logros": []
   }
 ]

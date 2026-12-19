@@ -1149,7 +1149,11 @@
     "premios_logros": []
   },
   {
-    "codigo_escaner": [],
+    "codigo_escaner": [
+      "8413681021820",
+      "8413681300864",
+      "8413681301267"
+    ],
     "foto_portada": "img/cervezas/alhambrareserva.webp",
     "nombre": "Alhambra reserva 1925",
     "alc": "6.4%",

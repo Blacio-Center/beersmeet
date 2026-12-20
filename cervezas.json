@@ -72,8 +72,14 @@
       "Se adoptó el lobo como símbolo para representar la independencia y la fuerza, alejándose de la imagen clásica de las cervezas de abadía."
     ],
     "premios_logros": [
-     { "nombre": "Country Winner (2020, 2023, 2024)", "imagen": "img/premios/country.png" },
-      { "nombre": "World Beer Cup — Oro (2020, 2022, 2024)", "imagen": "img/premios/cup.png" }
+      {
+        "nombre": "Country Winner (2020, 2023, 2024)",
+        "imagen": "img/premios/country.png"
+      },
+      {
+        "nombre": "World Beer Cup — Oro (2020, 2022, 2024)",
+        "imagen": "img/premios/cup.png"
+      }
     ]
   },
   {
@@ -111,8 +117,14 @@
       "Aunque su identidad es 100% madrileña, se lanzó primero en el Reino Unido e Irlanda."
     ],
     "premios_logros": [
-     { "nombre": "Country Winner (2023)", "imagen": "img/premios/country.png" },
-      { "nombre": "World Beer Awards — Oro (2023)", "imagen": "img/premios/world-beer.png" }
+      {
+        "nombre": "Country Winner (2023)",
+        "imagen": "img/premios/country.png"
+      },
+      {
+        "nombre": "World Beer Awards — Oro (2023)",
+        "imagen": "img/premios/world-beer.png"
+      }
     ]
   },
   {
@@ -150,9 +162,18 @@
       "Protagonizó la cata de cerveza más grande del mundo en 2022 con 1.243 personas, obteniendo el Récord Guinness."
     ],
     "premios_logros": [
-    { "nombre": "World Beer Awards — Oro (2022)", "imagen": "img/premios/world-beer.png" },
-      { "nombre": "World Beer Challenge — Oro (2019, 2021, 2023, 2024)", "imagen": "img/premios/beer-challengue.png" },
-      { "nombre": "World Best Can (2021)", "imagen": "img/premios/best-can.png" }
+      {
+        "nombre": "World Beer Awards — Oro (2022)",
+        "imagen": "img/premios/world-beer.png"
+      },
+      {
+        "nombre": "World Beer Challenge — Oro (2019, 2021, 2023, 2024)",
+        "imagen": "img/premios/beer-challengue.png"
+      },
+      {
+        "nombre": "World Best Can (2021)",
+        "imagen": "img/premios/best-can.png"
+      }
     ]
   },
   {
@@ -257,9 +278,14 @@
       "Empezó como una edición limitada para El Corte Inglés y hoy es la cerveza de otoño más famosa de España."
     ],
     "premios_logros": [
-     { "nombre": "World Beer Challenge — Plata (2022)", "imagen": "img/premios/beer-challengue.png" },
-      { "nombre": "Concours International de Lyon — Oro (2022)", "imagen": "img/premios/lyon.png" }
-      
+      {
+        "nombre": "World Beer Challenge — Plata (2022)",
+        "imagen": "img/premios/beer-challengue.png"
+      },
+      {
+        "nombre": "Concours International de Lyon — Oro (2022)",
+        "imagen": "img/premios/lyon.png"
+      }
     ]
   },
   {
@@ -295,8 +321,14 @@
       "Es una cerveza sin gluten (apta para celíacos) y no está filtrada ni pasteurizada."
     ],
     "premios_logros": [
-     { "nombre": "International Taste Awards de Dubái — Plata (2022)", "imagen": "img/premios/dubai.png" },
-      { "nombre": "SIAL Innovation Award — Premio a la Innovación (2022)", "imagen": "img/premios/sial.png" }
+      {
+        "nombre": "International Taste Awards de Dubái — Plata (2022)",
+        "imagen": "img/premios/dubai.png"
+      },
+      {
+        "nombre": "SIAL Innovation Award — Premio a la Innovación (2022)",
+        "imagen": "img/premios/sial.png"
+      }
     ]
   },
   {
@@ -372,7 +404,7 @@
     "codigo_escaner": [
       "8437013668170"
     ],
-    "foto_portada": "img/cervezas/la-bella-lola.png",
+    "foto_portada": "img/cervezas/la-bella-lola.webp",
     "nombre": "La Bella Lola",
     "alc": "4.0%",
     "ibu": 15,
@@ -407,7 +439,7 @@
     "codigo_escaner": [
       "5600845020918"
     ],
-    "foto_portada": "img/cervezas/nortada-marzen.png",
+    "foto_portada": "img/cervezas/nortada-marzen.webp",
     "nombre": "Nortada Märzen",
     "alc": "5.8%",
     "ibu": 20,
@@ -436,14 +468,17 @@
       "El estilo Märzen nació en Baviera, Alemania: debido a un decreto de 1553 que prohibía fabricar cerveza en verano, se elaboraba una última tanda con más alcohol en marzo (März) y se guardaba en cuevas heladas hasta el otoño, convirtiéndose en la cerveza oficial del Oktoberfest."
     ],
     "premios_logros": [
-     { "nombre": "World Beer Awards — Bronce (2021)", "imagen": "img/premios/world-beer.png" }
+      {
+        "nombre": "World Beer Awards — Bronce (2021)",
+        "imagen": "img/premios/world-beer.png"
+      }
     ]
   },
   {
     "codigo_escaner": [
       "642860030270"
     ],
-    "foto_portada": "img/cervezas/fouders-mosaico-promise.png",
+    "foto_portada": "img/cervezas/fouders-mosaico-promise.webp",
     "nombre": "Founders Mosaic Promise",
     "alc": "5.5%",
     "ibu": 50,
@@ -477,7 +512,7 @@
     "codigo_escaner": [
       "7443034740048"
     ],
-    "foto_portada": "img/cervezas/la-caraquena-1942.png",
+    "foto_portada": "img/cervezas/la-caraquena-1942.webp",
     "nombre": "La Caraqueña 1942",
     "alc": "4.5%",
     "ibu": 10,
@@ -511,7 +546,7 @@
     "codigo_escaner": [
       "8437010858543"
     ],
-    "foto_portada": "img/cervezas/bandolera-rubia-eco.png",
+    "foto_portada": "img/cervezas/bandolera-rubia-eco.webp",
     "nombre": "Bandolera Rubia Eco",
     "alc": "5.0%",
     "ibu": 25,
@@ -541,15 +576,21 @@
       "Su receta incorpora azúcar de caña orgánico y es pionera en combinar artesanía, ingredientes ecológicos y Comercio Justo."
     ],
     "premios_logros": [
-   { "nombre":   "Concours International de Lyon — Oro (2024)", "imagen": "img/premios/lyon.png" },
-      { "nombre": "Barcelona Beer Challenge — Plata (2020)", "imagen": "img/premios/barcelona.png" }
+      {
+        "nombre": "Concours International de Lyon — Oro (2024)",
+        "imagen": "img/premios/lyon.png"
+      },
+      {
+        "nombre": "Barcelona Beer Challenge — Plata (2020)",
+        "imagen": "img/premios/barcelona.png"
+      }
     ]
   },
   {
     "codigo_escaner": [
       "8437026438173"
     ],
-    "foto_portada": "img/cervezas/pionera-by-zarro.png",
+    "foto_portada": "img/cervezas/pionera-by-zarro.webp",
     "nombre": "Pionera By Zarro",
     "alc": "4.7%",
     "ibu": 21,
@@ -584,7 +625,7 @@
     "codigo_escaner": [
       "8437013668149"
     ],
-    "foto_portada": "img/cervezas/cerdos-voladores-pale-ale.png",
+    "foto_portada": "img/cervezas/cerdos-voladores-pale-ale.webp",
     "nombre": "Cerdos Voladores Pale Ale",
     "alc": "6.0%",
     "ibu": 31,
@@ -614,14 +655,17 @@
       "Los 3 fundadores adoptaron esta imagen \"gamberra\" y descarada para representar la creatividad y la libertad de la escena cervecera de la ciudad."
     ],
     "premios_logros": [
-    { "nombre":  "Barcelona Beer Challenge — Oro (2016)", "imagen": "img/premios/barcelona.png" }
+      {
+        "nombre": "Barcelona Beer Challenge — Oro (2016)",
+        "imagen": "img/premios/barcelona.png"
+      }
     ]
   },
   {
     "codigo_escaner": [
       "5035766060253"
     ],
-    "foto_portada": "img/cervezas/murphys-irish-stout.png",
+    "foto_portada": "img/cervezas/murphys-irish-stout.webp",
     "nombre": "Murphy's Irish Stout",
     "alc": "4.0%",
     "ibu": 34,
@@ -651,15 +695,21 @@
       "Nació como la gran rival de Guinness, representando el orgullo del sur de Irlanda (Cork) frente a la capital (Dublín)."
     ],
     "premios_logros": [
-     { "nombre": "Monde Selection Gold Award — Oro (2008)", "imagen": "img/premios/monde.png" },
-      { "nombre": "Brewers and Allied Trades Exhibition — Oro (1892, 1895)", "imagen": "img/premios/brewers.png" }
+      {
+        "nombre": "Monde Selection Gold Award — Oro (2008)",
+        "imagen": "img/premios/monde.png"
+      },
+      {
+        "nombre": "Brewers and Allied Trades Exhibition — Oro (1892, 1895)",
+        "imagen": "img/premios/brewers.png"
+      }
     ]
   },
   {
     "codigo_escaner": [
       "5015759004846"
     ],
-    "foto_portada": "img/cervezas/trooper-iron-maiden.png",
+    "foto_portada": "img/cervezas/trooper-iron-maiden.webp",
     "nombre": "Trooper Iron Maiden",
     "alc": "4.7%",
     "ibu": 35,
@@ -688,40 +738,53 @@
       "Bruce Dickinson, vocalista de la banda y gran aficionado a las cervezas tradicionales, participó personalmente en el desarrollo de la receta junto al maestro cervecero Martyn Weeks."
     ],
     "premios_logros": [
-       { "nombre": "International Beer Challenge — Oro (2021)", "imagen": "img/premios/beer-challengue.png" }
+      {
+        "nombre": "International Beer Challenge — Oro (2021)",
+        "imagen": "img/premios/beer-challengue.png"
+      }
     ]
   },
   {
     "codigo_escaner": [
       "4054500141417"
     ],
-    "foto_portada": "img/cervezas/duff-lager-bier-hell.png",
+    "foto_portada": "img/cervezas/duff-lager-bier-hell.webp",
     "nombre": "Duff Lager Bier Hell",
     "alc": "4.9%",
-    "ibu": null,
-    "ebc": null,
+    "ibu": 18,
+    "ebc": 8,
     "estilo": "Lager",
-    "maltas_lupulos": "",
-    "anio": null,
-    "ciudad_pais": "",
-    "fabricante": "",
-    "beer_glass": "",
-    "temperatura_servicio": "",
+    "maltas": "Malta de cebada Pilsen",
+    "lupulos": "Lúpulos tradicionales europeos",
+    "anio": 2009,
+    "ciudad_pais": "Múnich, Alemania 🇩🇪",
+    "fabricante": "Duff Beer",
+    "beer_glass": "PILSNER",
+    "temperatura_servicio": "4° - 6°C",
     "foto_servida": "",
     "notas_cata": {
-      "vista": "",
-      "nariz": "",
-      "boca": ""
+      "vista": "Color amarillo dorado brillante con una espuma blanca, ligera y de persistencia media.",
+      "nariz": "Aromas limpios a malta cerealista con ligeros matices herbáceos y florales muy sutiles.",
+      "boca": "Cuerpo ligero, refrescante y de trago fácil, con un dulzor maltoso inicial y un final agradablemente seco."
     },
-    "maridaje": [],
-    "historia_origen": [],
+    "maridaje": [
+      "Carnes",
+      "Aves",
+      "Pescados",
+      "Embutidos"
+    ],
+    "historia_origen": [
+      "Aunque la cerveza Duff nació inicialmente como la emblemática bebida ficticia de la popular serie animada Los Simpson, su enorme impacto cultural impulsó la creación de versiones reales en el mundo físico.",
+      "La variante Duff Lager Bier Hell se elabora siguiendo los estrictos cánones de la tradición cervecera alemana, buscando ofrecer una cerveza tipo Hell (Helles) honesta, equilibrada y muy accesible para todo tipo de público.",
+      "Hoy en día se produce bajo licencia en varios países europeos, destacando su planta principal en Alemania, donde se honra el estilo clásico muniqués con un perfil refrescante pensado para el consumo social."
+    ],
     "premios_logros": []
   },
   {
     "codigo_escaner": [
       "8908010587004"
     ],
-    "foto_portada": "img/cervezas/hopper-witbier.png",
+    "foto_portada": "img/cervezas/hopper-witbier.webp",
     "nombre": "Hopper Witbier",
     "alc": "4.9%",
     "ibu": 8,
@@ -755,7 +818,7 @@
     "codigo_escaner": [
       "4260134390019"
     ],
-    "foto_portada": "img/cervezas/kirin-ichiban.png",
+    "foto_portada": "img/cervezas/kirin-ichiban.webp",
     "nombre": "Kirin Ichiban",
     "alc": "5.0%",
     "ibu": 19,
@@ -786,16 +849,25 @@
       "La compañía lanzó su primera cerveza bajo la marca Kirin, nombre de una criatura mitológica que simboliza buena suerte."
     ],
     "premios_logros": [
-      { "nombre": "World Beer Awards — Oro (2022, 2025)", "imagen": "img/premios/world-beer.png" },
-      { "nombre": "International Brewing Awards — Oro (2024)", "imagen": "img/premios/internacional.png" },
-      { "nombre": "Country Winner (2022)", "imagen": "img/premios/country.png" }
+      {
+        "nombre": "World Beer Awards — Oro (2022, 2025)",
+        "imagen": "img/premios/world-beer.png"
+      },
+      {
+        "nombre": "International Brewing Awards — Oro (2024)",
+        "imagen": "img/premios/internacional.png"
+      },
+      {
+        "nombre": "Country Winner (2022)",
+        "imagen": "img/premios/country.png"
+      }
     ]
   },
   {
     "codigo_escaner": [
       "4054500141363"
     ],
-    "foto_portada": "img/cervezas/hop-rider-session-ipa.png",
+    "foto_portada": "img/cervezas/hop-rider-session-ipa.webp",
     "nombre": "Hop Rider Session IPA",
     "alc": "4.9%",
     "ibu": 35,
@@ -832,7 +904,7 @@
     "codigo_escaner": [
       "8593868110193"
     ],
-    "foto_portada": "img/cervezas/staropramen.png",
+    "foto_portada": "img/cervezas/staropramen.webp",
     "nombre": "Staropramen",
     "alc": "5.0%",
     "ibu": 27,
@@ -867,7 +939,7 @@
     "codigo_escaner": [
       "8712000054212"
     ],
-    "foto_portada": "img/cervezas/tiger.png",
+    "foto_portada": "img/cervezas/tiger.webp",
     "nombre": "Tiger",
     "alc": "5.0%",
     "ibu": 12,
@@ -898,16 +970,25 @@
       "Durante la ocupación japonesa de Singapur (1942-1945) la fábrica no cerró debido a su enorme popularidad. Con los años Heineken absorbió la división (hoy Heineken Asia Pacific)."
     ],
     "premios_logros": [
-      { "nombre": "World Beer Awards — Oro (2025)", "imagen": "img/premios/world-beer.png" },
-      { "nombre": "World Beer Cup — Oro (2004, 2010)", "imagen": "img/premios/cup.png" },
-      { "nombre": "International Brewing Awards — Oro (1998)", "imagen": "img/premios/internacional.png" }
+      {
+        "nombre": "World Beer Awards — Oro (2025)",
+        "imagen": "img/premios/world-beer.png"
+      },
+      {
+        "nombre": "World Beer Cup — Oro (2004, 2010)",
+        "imagen": "img/premios/cup.png"
+      },
+      {
+        "nombre": "International Brewing Awards — Oro (1998)",
+        "imagen": "img/premios/internacional.png"
+      }
     ]
   },
   {
     "codigo_escaner": [
       "8436626620056"
     ],
-    "foto_portada": "img/cervezas/pasion-purpura.png",
+    "foto_portada": "img/cervezas/pasion-purpura.webp",
     "nombre": "Pasión Púrpura",
     "alc": "5.9%",
     "ibu": 33,
@@ -941,7 +1022,7 @@
     "codigo_escaner": [
       "8437019878757"
     ],
-    "foto_portada": "img/cervezas/mica-rural-rubia.png",
+    "foto_portada": "img/cervezas/mica-rural-rubia.webp",
     "nombre": "Mica Rural Rubia",
     "alc": "4.5%",
     "ibu": 22,
@@ -970,16 +1051,25 @@
       "En 2026 dio un paso radical al eliminar toda producción alcohólica para convertirse en la primera cervecera española 100% sin alcohol, sin gluten y baja en calorías."
     ],
     "premios_logros": [
-     { "nombre": "World Beer Challenge — Plata (2016, 2018)", "imagen": "img/premios/beer-challengue.png" },
-      { "nombre": "Certamen Cerveza Artesana — Oro (2024)", "imagen": "img/premios/lupulo.png" },
-      { "nombre": "Brewsky Awards — Oro (2021)", "imagen": "img/premios/bresky.png" }
+      {
+        "nombre": "World Beer Challenge — Plata (2016, 2018)",
+        "imagen": "img/premios/beer-challengue.png"
+      },
+      {
+        "nombre": "Certamen Cerveza Artesana — Oro (2024)",
+        "imagen": "img/premios/lupulo.png"
+      },
+      {
+        "nombre": "Brewsky Awards — Oro (2021)",
+        "imagen": "img/premios/bresky.png"
+      }
     ]
   },
   {
     "codigo_escaner": [
       "7840050004992"
     ],
-    "foto_portada": "img/cervezas/pilsen-clasica.png",
+    "foto_portada": "img/cervezas/pilsen-clasica.webp",
     "nombre": "Pilsen Clásica",
     "alc": "5.0%",
     "ibu": 14,
@@ -1009,15 +1099,21 @@
       "En 1928 el Grupo Bemberg compra la empresa y nace Cervecería Paraguaya S.A. (Cervepar). En 1995 la producción se traslada a su megaplanta actual en Ypané."
     ],
     "premios_logros": [
-     { "nombre": "Monde Selection — Oro (2022)", "imagen": "img/premios/monde.png" },
-      { "nombre": "World Beer Cup — Plata (2006)", "imagen": "img/premios/cup.png" }
+      {
+        "nombre": "Monde Selection — Oro (2022)",
+        "imagen": "img/premios/monde.png"
+      },
+      {
+        "nombre": "World Beer Cup — Plata (2006)",
+        "imagen": "img/premios/cup.png"
+      }
     ]
   },
   {
     "codigo_escaner": [
       "8411327014410"
     ],
-    "foto_portada": "img/cervezas/brutus-the-beer.png",
+    "foto_portada": "img/cervezas/brutus-the-beer.webp",
     "nombre": "Brutus The Beer",
     "alc": "5.0%",
     "ibu": 20,
@@ -1051,7 +1147,7 @@
     "codigo_escaner": [
       "8411090019346"
     ],
-    "foto_portada": "img/cervezas/el-alcazar.png",
+    "foto_portada": "img/cervezas/el-alcazar.webp",
     "nombre": "El Alcázar",
     "alc": "6.0%",
     "ibu": 25,
@@ -1085,7 +1181,7 @@
     "codigo_escaner": [
       "8410655007101"
     ],
-    "foto_portada": "img/cervezas/magna-rubia.png",
+    "foto_portada": "img/cervezas/magna-rubia.webp",
     "nombre": "Magna Rubia",
     "alc": "5.7%",
     "ibu": 26,

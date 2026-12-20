@@ -482,8 +482,12 @@
 
       <div class="grid-2">
         <div class="field">
-          <label for="maltas_lupulos">Maltas y lúpulos</label>
-          <input type="text" id="maltas_lupulos" placeholder="Ej: Malta de cebada, lúpulo Saaz..." />
+          <label for="maltas">Maltas</label>
+          <input type="text" id="maltas" placeholder="Ej: Malta de cebada Pilsen, trigo..." />
+        </div>
+        <div class="field">
+          <label for="lupulos">Lúpulos (opcional)</label>
+          <input type="text" id="lupulos" placeholder="Ej: Lúpulo Saaz, Cascade..." />
         </div>
         <div class="field">
           <label for="beer_glass">Vaso recomendado</label>
@@ -746,7 +750,8 @@
       $("fabricante").value = c.fabricante || "";
       $("ciudad_pais").value = c.ciudad_pais || "";
       $("temperatura_servicio").value = c.temperatura_servicio || "";
-      $("maltas_lupulos").value = c.maltas_lupulos || "";
+      $("maltas").value = c.maltas || c.maltas_lupulos || "";
+      $("lupulos").value = c.lupulos || "";
       $("beer_glass").value = (c.beer_glass || "").toUpperCase();
       $("foto_portada").value = c.foto_portada || "";
 
@@ -803,7 +808,8 @@
         ibu: $("ibu").value !== "" ? Number($("ibu").value) : null,
         ebc: $("ebc").value !== "" ? Number($("ebc").value) : null,
         estilo: $("estilo").value.trim(),
-        maltas_lupulos: $("maltas_lupulos").value.trim(),
+        maltas: $("maltas").value.trim(),
+        lupulos: $("lupulos").value.trim(),
         anio: $("anio").value !== "" ? Number($("anio").value) : null,
         ciudad_pais: $("ciudad_pais").value.trim(),
         fabricante: $("fabricante").value.trim(),
@@ -1034,7 +1040,8 @@ Estructura exacta requerida:
   "alc": "string con porcentaje (ej: 5.4%)",
   "ibu": numero entero aproximado o null,
   "ebc": numero entero aproximado o null,
-  "maltas_lupulos": "string breve con maltas y lúpulos",
+  "maltas": "string breve con las maltas",
+  "lupulos": "string breve con los lúpulos o vacío",
   "anio": numero entero de creación o null,
   "ciudad_pais": "Ciudad, País + emoji bandera (ej: Madrid, España 🇪🇸)",
   "fabricante": "nombre de la cervecera",
@@ -1080,7 +1087,8 @@ Estructura exacta requerida:
         fillIfEmpty("alc", ficha.alc);
         fillIfEmpty("ibu", ficha.ibu);
         fillIfEmpty("ebc", ficha.ebc);
-        fillIfEmpty("maltas_lupulos", ficha.maltas_lupulos);
+        fillIfEmpty("maltas", ficha.maltas);
+        fillIfEmpty("lupulos", ficha.lupulos);
         fillIfEmpty("anio", ficha.anio);
         fillIfEmpty("ciudad_pais", ficha.ciudad_pais);
         fillIfEmpty("fabricante", ficha.fabricante);

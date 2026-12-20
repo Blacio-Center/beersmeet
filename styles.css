@@ -712,6 +712,15 @@ body {
     width: 15px;
     height: 15px;
   }
+
+  /* Ocultar el punto antes de la fábrica en móvil para que quede alineada */
+  .origin-badge + .sep {
+    display: none;
+  }
+
+  .factory-badge {
+    flex-basis: 100%;
+  }
 }
 
 
@@ -808,5 +817,179 @@ body {
 
   .award-badge img {
     height: 62px;
+  }
+}
+
+/* 1. Iconos SVG unificados en la ficha */
+.meta-item,
+.origin-badge,
+.factory-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.meta-svg {
+  width: 16px;
+  height: 16px;
+  color: var(--copper);
+  flex-shrink: 0;
+}
+
+/* 2. Indicadores visuales de Notas de cata */
+.tasting-profile {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.55rem 1.25rem;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.9rem;
+  background: rgba(197, 150, 72, 0.08);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.tasting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.tasting-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tasting-bar {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.tasting-dot {
+  width: 14px;
+  height: 6px;
+  border-radius: 999px;
+  background: #dfd3be;
+}
+
+.tasting-dot.filled {
+  background: var(--copper);
+}
+
+/* 3. Historia y Origen desplegable */
+.story-extra {
+  margin-top: 0.45rem;
+}
+
+.story-extra.hidden {
+  display: none;
+}
+
+.btn-story-toggle {
+  margin-top: 0.7rem;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--copper);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-story-toggle:hover {
+  background: var(--copper);
+  border-color: var(--copper);
+  color: #fff;
+}
+
+/* 4. Premios y logros con más espacio y alineados */
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+.award-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  width: auto;
+  padding: 0.7rem 0.55rem;
+  background: #fffdf8;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.award-img-wrap {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.15rem;
+}
+
+.award-badge img {
+  max-height: 68px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+}
+
+.award-name {
+  font-size: 0.76rem;
+  line-height: 1.25;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.award-detail {
+  font-size: 0.7rem;
+  line-height: 1.2;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.award-text-pill {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.8rem;
+  background: #fffdf8;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.award-text-pill div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+@media (max-width: 600px) {
+  .tasting-profile {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .awards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+
+  .award-img-wrap,
+  .award-badge img {
+    max-height: 56px;
+    height: 56px;
   }
 }

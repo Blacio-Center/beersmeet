@@ -82,7 +82,7 @@
       "5010038486009",
       "8437025695003"
     ],
-    "foto_portada": "img/cervezas/madri-excepcional.png",
+    "foto_portada": "img/cervezas/madri-excepcional.webp",
     "nombre": "Madrí Excepcional",
     "alc": "4.6%",
     "ibu": 20,
@@ -119,7 +119,7 @@
     "codigo_escaner": [
       "8410700005359"
     ],
-    "foto_portada": "img/cervezas/moritz-7.png",
+    "foto_portada": "img/cervezas/moritz-7.webp",
     "nombre": "Moritz 7",
     "alc": "5.5%",
     "ibu": 25,
@@ -159,7 +159,7 @@
     "codigo_escaner": [
       "4054500123321"
     ],
-    "foto_portada": "img/cervezas/troll-brew-fantastic-ipa.png",
+    "foto_portada": "img/cervezas/troll-brew-fantastic-ipa.webp",
     "nombre": "Troll Brew Fantastic IPA",
     "alc": "7.8%",
     "ibu": 90,
@@ -192,7 +192,7 @@
   },
   {
     "codigo_escaner": [],
-    "foto_portada": "img/cervezas/sack-man-please.png",
+    "foto_portada": "img/cervezas/sack-man-please.webp",
     "nombre": "Sack Man Please",
     "alc": "5.1%",
     "ibu": 30,
@@ -227,7 +227,7 @@
     "codigo_escaner": [
       "8437011685155"
     ],
-    "foto_portada": "img/cervezas/la-sagra-calabaza-y-canela.png",
+    "foto_portada": "img/cervezas/la-sagra-calabaza-y-canela.webp",
     "nombre": "La Sagra Calabaza y Canela",
     "alc": "6.5%",
     "ibu": 11,
@@ -266,7 +266,7 @@
     "codigo_escaner": [
       "8437023588512"
     ],
-    "foto_portada": "img/cervezas/oliba-green-beer-sublime.png",
+    "foto_portada": "img/cervezas/oliba-green-beer-sublime.webp",
     "nombre": "Oliba Green Beer Sublime",
     "alc": "6.7%",
     "ibu": 5,
@@ -303,7 +303,7 @@
     "codigo_escaner": [
       "4054500141349"
     ],
-    "foto_portada": "img/cervezas/hop-rider-beastly-red.png",
+    "foto_portada": "img/cervezas/hop-rider-beastly-red.webp",
     "nombre": "Hop Rider Beastly Red",
     "alc": "6.0%",
     "ibu": 18,
@@ -337,7 +337,7 @@
     "codigo_escaner": [
       "5410263928167"
     ],
-    "foto_portada": "img/cervezas/lagunitas-ipa.png",
+    "foto_portada": "img/cervezas/lagunitas-ipa.webp",
     "nombre": "Lagunitas IPA",
     "alc": "6.2%",
     "ibu": 52,

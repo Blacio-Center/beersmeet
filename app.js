@@ -112,6 +112,7 @@ function normalizarNombreVaso(vaso) {
     .replace(/[\u0300-\u036f]/g, "")
     .trim();
 }
+
 function obtenerIconoMaridaje(texto) {
   const t = (texto || "")
     .toLowerCase()
@@ -165,7 +166,6 @@ function obtenerIconoMaridaje(texto) {
       <rect x="4" y="4" width="16" height="16" rx="2" />
       <path d="M4 9.5h16M4 14.5h16M9.5 4v16M14.5 4v16" />`;
   } else {
-    // Cubiertos por defecto si añades un maridaje nuevo
     svgInterior = `
       <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
       <path d="M7 2v20" />
@@ -174,14 +174,101 @@ function obtenerIconoMaridaje(texto) {
 
   return `<svg class="pairing-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svgInterior}</svg>`;
 }
+
+const ICONOS_FICHA = {
+  calendario: `<svg class="meta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+  temperatura: `<svg class="meta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0Z"/></svg>`,
+  trofeo: `<svg class="meta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`
+};
+
+function obtenerPerfilCata(c) {
+  if (c.perfil_cata) return c.perfil_cata;
+
+  const alc = parseFloat(String(c.alc || "5").replace(",", ".")) || 5;
+  const ibu = Number(c.ibu) || 20;
+  const texto = `${c.notas_cata?.vista || ""} ${c.notas_cata?.nariz || ""} ${c.notas_cata?.boca || ""}`.toLowerCase();
+  const clamp = (n) => Math.max(1, Math.min(5, Math.round(n)));
+
+  const amargor = ibu <= 12 ? 1 : ibu <= 22 ? 2 : ibu <= 35 ? 3 : ibu <= 55 ? 4 : 5;
+  const cuerpo = texto.includes("robusto") || texto.includes("denso") || alc >= 7 ? 4
+    : texto.includes("ligero") || alc <= 4.5 ? 2 : 3;
+  const dulzor = texto.includes("dulce") || texto.includes("caramelo") || texto.includes("miel") ? 4
+    : texto.includes("seco") ? 2 : 3;
+  const aroma = texto.includes("muy aromática") || texto.includes("intenso") || ibu >= 40 ? 4 : 3;
+  const persistencia = texto.includes("persistente") || texto.includes("prolongado") || alc >= 6.5 ? 4
+    : texto.includes("ligero") ? 2 : 3;
+
+  return {
+    cuerpo: clamp(cuerpo),
+    dulzor: clamp(dulzor),
+    amargor: clamp(amargor),
+    aroma: clamp(aroma),
+    persistencia: clamp(persistencia)
+  };
+}
+
+function renderizarPerfilCata(c) {
+  const perfil = obtenerPerfilCata(c);
+  const atributos = [
+    { label: "Cuerpo", valor: perfil.cuerpo },
+    { label: "Dulzor", valor: perfil.dulzor },
+    { label: "Amargor", valor: perfil.amargor },
+    { label: "Aroma", valor: perfil.aroma },
+    { label: "Persistencia", valor: perfil.persistencia }
+  ];
+
+  return `
+    <div class="tasting-profile">
+      ${atributos
+        .map(
+          (a) => `
+        <div class="tasting-row">
+          <span class="tasting-label">${a.label}</span>
+          <div class="tasting-bar" aria-label="${a.label}: ${a.valor} de 5">
+            ${[1, 2, 3, 4, 5]
+              .map((n) => `<span class="tasting-dot ${n <= a.valor ? "filled" : ""}"></span>`)
+              .join("")}
+          </div>
+        </div>`
+        )
+        .join("")}
+    </div>`;
+}
+function separarMaltasYLupulos(c) {
+  if (c.maltas || c.lupulos) {
+    return {
+      maltas: (c.maltas || "").trim(),
+      lupulos: (c.lupulos || "").trim()
+    };
+  }
+
+  const texto = (c.maltas_lupulos || "").trim();
+  if (!texto) return { maltas: "", lupulos: "" };
+
+  const match = texto.match(/^(.*?)(?:[,;.]?\s*(?:y\s+)?)(l[uú]pulos?\b.*)$/i);
+  if (match) {
+    const maltas = match[1].replace(/[,;.\s]+$/, "").trim();
+    const lupulosRaw = match[2].trim();
+    const lupulos = lupulosRaw.charAt(0).toUpperCase() + lupulosRaw.slice(1);
+    return { maltas, lupulos };
+  }
+
+  if (/^l[uú]pulos?\b/i.test(texto)) {
+    return { maltas: "", lupulos: texto };
+  }
+
+  return { maltas: texto, lupulos: "" };
+}
+
 function abrirModal(c) {
   const vasoSlug = normalizarNombreVaso(c.beer_glass);
   const vasoImg = `img/vasos/${vasoSlug}.png`;
-  const tieneFotoServida = Boolean(c.foto_servida);
   const tienePremios = Array.isArray(c.premios_logros) && c.premios_logros.length > 0;
-  const codigosTexto = Array.isArray(c.codigo_escaner)
-    ? c.codigo_escaner.filter(Boolean).join(" · ")
-    : (c.codigo_escaner || "");
+
+  const historia = Array.isArray(c.historia_origen) ? c.historia_origen : [];
+  const historiaVisible = historia.slice(0, 3);
+  const historiaOculta = historia.slice(3);
+  const { maltas, lupulos } = separarMaltasYLupulos(c);
 
   modalContenidoEl.innerHTML = `
     <div class="photo-stage">
@@ -193,7 +280,6 @@ function abrirModal(c) {
     </div>
 
     <div class="spec-sheet">
-      <!-- Línea 1: Grados, Amargor (IBU) y Color (EBC) -->
       <div class="spec-row spec-metrics">
         <span class="metric-inline"><small>Grados</small> <strong>${c.alc}</strong></span>
         <span class="sep">|</span>
@@ -202,64 +288,72 @@ function abrirModal(c) {
         <span class="metric-inline"><small>Color (EBC)</small> <strong>${c.ebc ?? "-"}</strong></span>
       </div>
 
-      <!-- Línea 2: Estilo y Maltas/Lúpulos (sin icono y alineados) -->
       <div class="spec-row spec-stack">
         <div class="spec-line">
           <strong class="spec-label">Estilo:</strong> <strong class="spec-style">${c.estilo}</strong>
         </div>
-        <div class="spec-line">
-          <strong class="spec-label">Maltas y lúpulos:</strong> ${c.maltas_lupulos}
-        </div>
+        ${
+          maltas
+            ? `<div class="spec-line"><strong class="spec-label">Maltas:</strong> ${maltas}</div>`
+            : ""
+        }
+        ${
+          lupulos
+            ? `<div class="spec-line"><strong class="spec-label">Lúpulos:</strong> ${lupulos}</div>`
+            : ""
+        }
       </div>
 
-      <!-- Línea 3: Año, Ciudad/País con bandera real y Fabricante -->
       <div class="spec-row spec-inline">
-        <span>📅 <strong>Desde ${c.anio ?? "-"}</strong></span>
+        <span class="meta-item">
+          ${ICONOS_FICHA.calendario}
+          <strong>Desde ${c.anio ?? "-"}</strong>
+        </span>
         <span class="sep">·</span>
         <span class="origin-badge">
-          <svg class="pin-svg" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#d40000" fill-rule="evenodd" d="M12 2 C7.86 2 4.5 5.36 4.5 9.5 C4.5 14.3 9.7 19.6 11.45 21.75 Q12 22.35 12.55 21.75 C14.3 19.6 19.5 14.3 19.5 9.5 C19.5 5.36 16.14 2 12 2 Z M12 13.1 A3.6 3.6 0 1 0 12 5.9 A3.6 3.6 0 1 0 12 13.1 Z" />
+          <svg class="meta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
           </svg>
           <span>${c.ciudad_pais}</span>
-          ${
-            c.codigo_pais
-              ? `<img src="https://flagcdn.com/${c.codigo_pais.toLowerCase()}.svg" alt="${c.codigo_pais.toUpperCase()}" class="flag-icon" loading="lazy" />`
-              : ""
-          }
         </span>
         <span class="sep">·</span>
         <span class="factory-badge">
-          <svg class="factory-svg" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" fill-rule="evenodd" d="M2 21V4h5v7.5L14.5 7v4.5L22 7v14H2ZM4.5 15h3v3h-3ZM10.5 15h3v3h-3ZM16.5 15h3v3h-3Z" />
+          <svg class="meta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
           </svg>
           <span>${c.fabricante}</span>
         </span>
       </div>
 
-      <!-- Línea 4: Temperatura de servicio y Vaso (nombre + icono) -->
       <div class="spec-row spec-inline">
-        <span>❄️ Servir a <strong>${c.temperatura_servicio}</strong></span>
+        <span class="meta-item">
+          ${ICONOS_FICHA.temperatura}
+          <span>Servir a <strong>${c.temperatura_servicio || "-"}</strong></span>
+        </span>
         <span class="sep">|</span>
         <span class="glass-badge">
           <span>Vaso:</span>
-          <strong>${c.beer_glass}</strong>
+          <strong>${c.beer_glass || "-"}</strong>
           <img src="${vasoImg}" alt="${c.beer_glass}" onerror="this.style.display='none'" />
         </span>
       </div>
+    </div>
 
-    <div class="section-block">
+    <div class="section-block section-cata">
       <h3>Notas de cata</h3>
+      ${renderizarPerfilCata(c)}
       <div class="cata-list">
-        <p><strong>Vista:</strong> ${c.notas_cata.vista}</p>
-        <p><strong>Nariz:</strong> ${c.notas_cata.nariz}</p>
-        <p><strong>Boca:</strong> ${c.notas_cata.boca}</p>
+        <p><strong>Vista:</strong> ${c.notas_cata?.vista || "-"}</p>
+        <p><strong>Nariz:</strong> ${c.notas_cata?.nariz || "-"}</p>
+        <p><strong>Boca:</strong> ${c.notas_cata?.boca || "-"}</p>
       </div>
     </div>
 
     <div class="section-block">
       <h3>Maridaje recomendado</h3>
       <div class="chips">
-        ${c.maridaje
+        ${(c.maridaje || [])
           .map(
             (m) => `
             <span class="chip" title="${m}" aria-label="${m}">
@@ -271,14 +365,30 @@ function abrirModal(c) {
       </div>
     </div>
 
-    <div class="section-block">
-      <h3>Historia y Origen</h3>
-      <ul class="story-list">
-        ${c.historia_origen.map((h) => `<li>${h}</li>`).join("")}
-      </ul>
-    </div>
+    ${
+      historia.length
+        ? `
+      <div class="section-block">
+        <h3>Historia y Origen</h3>
+        <ul class="story-list">
+          ${historiaVisible.map((h) => `<li>${h}</li>`).join("")}
+        </ul>
+        ${
+          historiaOculta.length
+            ? `
+          <ul class="story-list story-extra hidden" id="story-extra">
+            ${historiaOculta.map((h) => `<li>${h}</li>`).join("")}
+          </ul>
+          <button type="button" class="btn-story-toggle" id="btn-story-toggle" aria-expanded="false">
+            Leer historia completa
+          </button>`
+            : ""
+        }
+      </div>`
+        : ""
+    }
 
-   ${
+    ${
       tienePremios
         ? `
       <div class="section-block">
@@ -286,33 +396,46 @@ function abrirModal(c) {
         <div class="awards-grid">
           ${c.premios_logros
             .map((p) => {
+              const texto = typeof p === "object" ? p.nombre : p;
+              const partes = texto.split("—").map((s) => s.trim());
+              const titulo = partes[0];
+              const detalle = partes[1] || "";
+
               if (typeof p === "object" && p.imagen) {
                 return `
-                  <div class="award-badge" title="${p.nombre}">
-                    <img src="${p.imagen}" alt="${p.nombre}" loading="lazy" />
-                    <span>${p.nombre}</span>
+                  <div class="award-badge" title="${texto}">
+                    <div class="award-img-wrap">
+                      <img src="${p.imagen}" alt="${titulo}" loading="lazy" />
+                    </div>
+                    <strong class="award-name">${titulo}</strong>
+                    ${detalle ? `<span class="award-detail">${detalle}</span>` : ""}
                   </div>`;
               }
-              const texto = typeof p === "object" ? p.nombre : p;
-              return `<span class="chip award-text">🏆 ${texto}</span>`;
+              return `
+                <div class="award-text-pill">
+                  ${ICONOS_FICHA.trofeo}
+                  <div>
+                    <strong class="award-name">${titulo}</strong>
+                    ${detalle ? `<span class="award-detail">${detalle}</span>` : ""}
+                  </div>
+                </div>`;
             })
             .join("")}
         </div>
       </div>`
         : ""
     }
-    
   `;
 
-  // Cambio entre foto de portada y foto servida
-  const imgActiva = document.getElementById("modal-foto-activa");
-  modalContenidoEl.querySelectorAll(".photo-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      modalContenidoEl.querySelectorAll(".photo-tab").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      imgActiva.src = btn.dataset.src;
+  const btnStory = document.getElementById("btn-story-toggle");
+  const storyExtra = document.getElementById("story-extra");
+  if (btnStory && storyExtra) {
+    btnStory.addEventListener("click", () => {
+      const oculto = storyExtra.classList.toggle("hidden");
+      btnStory.setAttribute("aria-expanded", String(!oculto));
+      btnStory.textContent = oculto ? "Leer historia completa" : "Mostrar menos";
     });
-  });
+  }
 
   modalEl.classList.remove("hidden");
   document.body.style.overflow = "hidden";
@@ -398,17 +521,14 @@ async function abrirEscaner() {
         if (navigator.vibrate) navigator.vibrate(100);
         cerrarEscaner();
 
-        // Limpia el filtro de estilo para asegurar que encuentre la cerveza
         if (filtroEstiloSelect) {
           filtroEstiloSelect.value = "";
           filtroEstiloSelect.dispatchEvent(new Event("change"));
         }
 
-        // Busca el código escaneado
         buscadorInput.value = codigoLeido.trim();
         buscadorInput.dispatchEvent(new Event("input"));
 
-        // Si solo coincide 1 cerveza, abre su ficha directamente
         setTimeout(() => {
           const tarjetas = document.querySelectorAll("#catalogo .card");
           if (tarjetas.length === 1) {
@@ -416,9 +536,7 @@ async function abrirEscaner() {
           }
         }, 120);
       },
-      () => {
-        // Ignora los frames sin código detectado
-      }
+      () => {}
     );
 
     escaneando = true;
@@ -445,5 +563,18 @@ scannerBackdrop.addEventListener("click", cerrarEscaner);
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !scannerModal.classList.contains("hidden")) {
     cerrarEscaner();
+  }
+});
+
+/* Bloquear clic derecho y arrastre en las imágenes del catálogo */
+document.addEventListener("contextmenu", (e) => {
+  if (e.target.tagName === "IMG") {
+    e.preventDefault();
+  }
+});
+
+document.addEventListener("dragstart", (e) => {
+  if (e.target.tagName === "IMG") {
+    e.preventDefault();
   }
 });

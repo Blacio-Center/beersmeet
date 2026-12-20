@@ -993,3 +993,37 @@ body {
     height: 56px;
   }
 }
+
+/* Ocultar el escáner en versión PC */
+#btn-escanear {
+  display: none;
+}
+
+/* En móvil: protagonismo total al escáner */
+@media (max-width: 768px) {
+  #btn-escanear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    order: -1; /* Lo coloca primero, justo debajo del logo */
+    padding: 0.85rem 1.1rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    background: linear-gradient(135deg, var(--copper) 0%, #7d3e18 100%);
+    color: #fffdf8;
+    border: 1.5px solid #c59648;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(155, 81, 34, 0.28);
+  }
+
+  #btn-escanear:active {
+    transform: scale(0.98);
+  }
+
+  #filtro-estilo {
+    width: 100%;
+  }
+}

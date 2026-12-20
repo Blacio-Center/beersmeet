@@ -266,8 +266,8 @@ function abrirModal(c) {
   const tienePremios = Array.isArray(c.premios_logros) && c.premios_logros.length > 0;
 
   const historia = Array.isArray(c.historia_origen) ? c.historia_origen : [];
-  const historiaVisible = historia.slice(0, 3);
-  const historiaOculta = historia.slice(3);
+  const historiaVisible = historia.slice(0, 2);
+  const historiaOculta = historia.slice(2);
   const { maltas, lupulos } = separarMaltasYLupulos(c);
 
   modalContenidoEl.innerHTML = `
@@ -425,6 +425,9 @@ function abrirModal(c) {
       </div>`
         : ""
     }
+    <p class="modal-disclaimer">
+      Información orientativa basada en datos de los fabricantes. Puede contener variaciones o datos incompletos.
+    </p>
   `;
 
   const btnStory = document.getElementById("btn-story-toggle");

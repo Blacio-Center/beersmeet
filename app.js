@@ -518,7 +518,10 @@ async function abrirEscaner() {
       { facingMode: "environment" },
       {
         fps: 10,
-        qrbox: { width: 250, height: 130 }
+        qrbox: (viewfinderWidth, viewfinderHeight) => ({
+          width: Math.floor(viewfinderWidth * 0.85),
+          height: Math.min(120, Math.floor(viewfinderHeight * 0.35))
+        })
       },
       (codigoLeido) => {
         if (navigator.vibrate) navigator.vibrate(100);

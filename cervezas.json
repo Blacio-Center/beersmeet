@@ -1282,5 +1282,49 @@
       "Su característica botella verde sin etiqueta, con el grabado en relieve inspirado en la arquitectura de la Alhambra, se ha convertido en un símbolo de diseño y calidad artesanal."
     ],
     "premios_logros": []
+  },
+  {
+    "codigo_escaner": [
+      "78603691",
+      "4260127772549",
+      "009497000692",
+      "78603684"
+    ],
+    "foto_portada": "img/cervezas/pilsener.webp",
+    "nombre": "PILSENER",
+    "alc": "4.2%",
+    "ibu": 12,
+    "ebc": 6,
+    "estilo": "American Pale Lager",
+    "maltas": "Maltas de cebada y adjuntos cerveceros",
+    "lupulos": "Lúpulos continentales seleccionados",
+    "anio": 1887,
+    "ciudad_pais": "Guayaquil, Ecuador 🇪🇨",
+    "fabricante": "CERVECERIA NACIONAL",
+    "beer_glass": "PILSNER",
+    "temperatura_servicio": "2° - 4°C",
+    "foto_servida": "",
+    "notas_cata": {
+      "vista": "Color amarillo dorado brillante, con una espuma blanca, ligera y de moderada retención.",
+      "nariz": "Aromas limpios y sutiles a malta dulce, con ligeros toques herbales y de grano.",
+      "boca": "Cuerpo ligero y refrescante, con un dulzor maltoso equilibrado por un amargor muy suave y final seco."
+    },
+    "maridaje": [
+      "Mariscos",
+      "Pescados",
+      "Aves",
+      "Ensaladas"
+    ],
+    "historia_origen": [
+      "Cerveza Pilsener es la marca más emblemática y tradicional del Ecuador, consolidada como la preferida por los consumidores desde su creación a finales del siglo XIX.",
+      "Fue lanzada al mercado por Cervecería Nacional, empresa fundada en Guayaquil, marcando el inicio de la industrialización cervecera moderna en el país sudamericano.",
+      "A lo largo de más de un siglo, se ha convertido en un símbolo cultural arraigado en las costumbres, celebraciones y gastronomía ecuatoriana, manteniendo una receta clásica pensada para climas tropicales."
+    ],
+    "premios_logros": [
+      {
+        "nombre": "World Beer Awards — PLATA (2026)",
+        "imagen": "img/premios/world-beer.png"
+      }
+    ]
   }
 ]

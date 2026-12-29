@@ -1326,5 +1326,40 @@
         "imagen": "img/premios/world-beer.png"
       }
     ]
+  },
+  {
+    "codigo_escaner": [
+      "5014379025576",
+      "5014379005103"
+    ],
+    "foto_portada": "img/cervezas/budweiser-single.webp",
+    "nombre": "Budweiser edición mundial",
+    "alc": "4.5%",
+    "ibu": 12,
+    "ebc": 7,
+    "estilo": "American Lager",
+    "maltas": "Cebada malteada y arroz",
+    "lupulos": "Lúpulos europeos y americanos",
+    "anio": 2026,
+    "ciudad_pais": "Reino Unido 🇬🇧",
+    "fabricante": "Budweiser Brewing Group UK&I",
+    "beer_glass": "PILSNER",
+    "temperatura_servicio": "2° - 4°C",
+    "foto_servida": "",
+    "notas_cata": {
+      "vista": "Color amarillo dorado pálido, brillante y cristalina, con una espuma blanca ligera y de rápida disipación.",
+      "nariz": "Aromas suaves y limpios con ligeras notas a grano dulce, maíz y un toque sutil de malta.",
+      "boca": "Cuerpo ligero y refrescante, con un perfil limpio, alta carbonatación y un final seco y ligeramente lupulado."
+    },
+    "maridaje": [
+      "Carnes",
+      "Aves",
+      "Picante"
+    ],
+    "historia_origen": [
+      "Esta edición especial fue lanzada por Budweiser con motivo de su patrocinio oficial de la Copa Mundial de la FIFA, celebrando la pasión global por el fútbol.",
+      "El diseño de la botella y la lata rinde homenaje a los aficionados de todo el mundo, incorporando elementos icónicos del torneo mundialistas desde 1986 hasta 2026 y los colores característicos de la marca."
+    ],
+    "premios_logros": []
   }
 ]

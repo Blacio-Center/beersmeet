@@ -1361,5 +1361,49 @@
       "El diseño de la botella y la lata rinde homenaje a los aficionados de todo el mundo, incorporando elementos icónicos del torneo mundialistas desde 1986 hasta 2026 y los colores característicos de la marca."
     ],
     "premios_logros": []
+  },
+  {
+    "codigo_escaner": [
+      "8411327013345",
+      "8411327013437",
+      "7501064198380",
+      "7503034941200",
+      "75032814",
+      "75041670",
+      "7503038290809",
+      "7501064190711"
+    ],
+    "foto_portada": "img/cervezas/corona.webp",
+    "nombre": "Corona",
+    "alc": "4.5%",
+    "ibu": 19,
+    "ebc": 7,
+    "estilo": "American Pale Lager",
+    "maltas": "Malta de cebada, maíz y arroz",
+    "lupulos": "Lúpulos importados",
+    "anio": 1925,
+    "ciudad_pais": "Ciudad de México, México 🇲🇽",
+    "fabricante": "Grupo Modelo",
+    "beer_glass": "PILSNER",
+    "temperatura_servicio": "3° - 5°C",
+    "foto_servida": "",
+    "notas_cata": {
+      "vista": "Color amarillo pálido, brillante y cristalino, con una espuma blanca ligera y de rápida disipación.",
+      "nariz": "Aromas ligeros a grano dulce, con sutiles notas cítricas y herbáceas aportadas por el maíz.",
+      "boca": "Cuerpo ligero y refrescante, con un perfil limpio, ligeramente maltoso y un final seco y sutilmente amargo."
+    },
+    "maridaje": [
+      "Pescados",
+      "Mariscos",
+      "Ensaladas",
+      "Picante"
+    ],
+    "historia_origen": [
+      "La cerveza Corona fue lanzada al mercado en el año 1925 por la Cervecería Modelo, situada en la Ciudad de México, coincidiendo con la inauguración de la planta cervecera y buscando consolidar una marca de alta calidad para el público mexicano.",
+      "Aunque mucha gente lo asocia con la realeza española por el origen de sus fundadores, la cultura popular mexicana vincula la icónica corona de su etiqueta con la corona que remata la torre de la Parroquia de Nuestra Señora de Guadalupe en Puerto Vallarta (Jalisco). (Como curiosidad histórica, la cerveza ya se llamaba Corona desde 1925, pero la corona de la iglesia se terminó en 1952 y el logotipo actual se rediseñó en los años 60, por lo que ambos elementos terminaron retroalimentándose)",
+      "Su icónica botella transparente fue una apuesta audaz y pionera en su época, diseñada específicamente para destacar la pureza y el color dorado de la cerveza, rompiendo con la tradición de usar vidrio ámbar o verde.",
+      "Con el paso de las décadas, Corona se convirtió en la cerveza de importación más vendida en México y en un fenómeno global de comercialización, famosa mundialmente por el característico ritual de servirla acompañada con un gajo de lima fresca en el cuello de la botella."
+    ],
+    "premios_logros": []
   }
 ]
